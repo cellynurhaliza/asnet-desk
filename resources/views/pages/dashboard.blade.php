@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard')
-@section('page-title', 'Dashboard Overview')
+@section('title', __('messages.dashboard'))
+@section('page-title', __('messages.dashboard_overview'))
 
 @section('content')
     <div class="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
@@ -9,10 +9,10 @@
             @php
                 $hour = now()->hour;
                 $greeting = match (true) {
-                    $hour >= 5 && $hour < 11 => 'Good Morning',
-                    $hour >= 11 && $hour < 15 => 'Good Afternoon',
-                    $hour >= 15 && $hour < 18 => 'Good Evening',
-                    default => 'Good Evening',
+                    $hour >= 5 && $hour < 11 => __('messages.good_morning'),
+                    $hour >= 11 && $hour < 15 => __('messages.good_afternoon'),
+                    $hour >= 15 && $hour < 18 => __('messages.good_evening'),
+                    default => __('messages.good_evening'),
                 };
 
                 $userName = auth()->user()->name ?? 'Administrator';
@@ -23,7 +23,7 @@
             </h2>
 
             <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                Here's what's happening with your support tickets today.
+                {{ __('messages.Heres_whats_happening_with_your_support_tickets_today') }}
             </p>
         </div>
 
@@ -33,7 +33,7 @@
                 stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
             </svg>
-            Create New Ticket
+            {{ __('messages.create_new_ticket') }}
         </a>
     </div>
 
@@ -93,15 +93,15 @@
         <div class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
                 <h3 class="text-lg font-bold text-gray-800 dark:text-white">
-                    Priority Distribution
+                    {{ __('messages.priority_distribution') }}
                 </h3>
                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Overview of ticket priorities across unfinished tickets.
+                    {{ __('messages.overview_of_ticket_priorities_across_unfinished_tickets') }}
                 </p>
             </div>
 
             <a href="{{ url()->current() }}" class="text-sm font-medium text-brand-500 transition hover:text-brand-600">
-                Clear Filter
+                {{ __('messages.clear_filter') }}
             </a>
         </div>
 
@@ -109,7 +109,7 @@
             @foreach ($priorityStats as $item)
                 @if ($item['percentage'] > 0)
                     <a href="{{ request()->fullUrlWithQuery(['priority' => $item['priority']]) }}"
-                        title="{{ $item['priority'] }}: {{ $item['percentage'] }}%"
+                        title="{{ __('messages.' . strtolower($item['priority'])) }}: {{ $item['percentage'] }}%"
                         style="width: {{ $item['percentage'] }}%"
                         class="{{ $priorityColors[$item['priority']] }} transition-opacity hover:opacity-75
                     {{ $selectedPriority === $item['priority'] ? 'ring-2 ring-inset ring-gray-900 dark:ring-white' : '' }}">
@@ -130,7 +130,7 @@
                         <span class="h-2.5 w-2.5 rounded-full {{ $priorityColors[$item['priority']] }}"></span>
 
                         <span class="text-sm font-medium {{ $priorityTextColors[$item['priority']] }}">
-                            {{ $item['priority'] }}
+                            {{ __('messages.' . strtolower($item['priority'])) }}
                         </span>
                     </div>
 
@@ -145,7 +145,7 @@
                     </div>
 
                     <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">
-                        Click to filter tickets
+                        {{ __('messages.click_to_filter_tickets') }}
                     </p>
                 </a>
             @endforeach
@@ -158,23 +158,23 @@
             <div>
                 <div class="flex items-center gap-2">
                     <h3 class="text-lg font-bold text-gray-800 dark:text-white">
-                        Recent Tickets
+                        {{ __('messages.recent_tickets') }}
                     </h3>
 
                     <span
                         class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
-                        {{ $recentTickets->total() }} Tickets
+                        {{ $recentTickets->total() }} {{ __('messages.tickets') }}
                     </span>
                 </div>
 
                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Overview of your latest support requests.
+                    {{ __('messages.overview_of_your_latest_support_requests') }}
                 </p>
             </div>
 
             <a href="{{ route('tickets.index', request()->filled('priority') ? ['priority' => request('priority')] : []) }}"
                 class="inline-flex items-center gap-2 text-sm font-semibold text-brand-500 transition hover:text-brand-600">
-                View All Tickets
+                {{ __('messages.view_all_tickets') }}
 
                 <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor">
@@ -191,27 +191,27 @@
                         <thead class="bg-gray-50 dark:bg-gray-900">
                             <tr>
                                 <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">
-                                    Ticket
+                                    {{ __('messages.ticket') }}
                                 </th>
 
                                 <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">
-                                    Customer
+                                    {{ __('messages.customer') }}
                                 </th>
 
                                 <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">
-                                    Complaints & Actions
+                                    {{ __('messages.complaints_&_actions') }}
                                 </th>
 
                                 <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">
-                                    Status
+                                    {{ __('messages.status') }}
                                 </th>
 
                                 <th class="px-5 py-4 text-center text-xs font-semibold uppercase text-gray-500">
-                                    Priority
+                                    {{ __('messages.priority') }}
                                 </th>
 
                                 <th class="px-5 py-4 text-center text-xs font-semibold uppercase text-gray-500">
-                                    Assigned Technicians
+                                    {{ __('messages.assigned_technicians') }}
                                 </th>
                             </tr>
                         </thead>
@@ -229,7 +229,7 @@
                                         </p>
 
                                         <p class="mt-2 text-xs text-gray-400">
-                                            {{ $ticket->reporting_time?->format('d M Y, H:i') ?? '-' }}
+                                            {{ $ticket->reporting_time?->translatedFormat('d M Y, H:i') ?? '-' }}
                                         </p>
                                     </td>
 
@@ -262,7 +262,7 @@
                                         <div class="max-w-[320px] space-y-3">
                                             <div>
                                                 <p class="mb-1 text-xs font-semibold uppercase text-gray-400">
-                                                    Complaint
+                                                    {{ __('messages.complaint') }}
                                                 </p>
 
                                                 <p class="text-sm text-gray-700 dark:text-gray-300">
@@ -272,7 +272,7 @@
 
                                             <div>
                                                 <p class="mb-1 text-xs font-semibold uppercase text-gray-400">
-                                                    Action Taken
+                                                    {{ __('messages.action_taken') }}
                                                 </p>
 
                                                 <p class="text-sm text-gray-700 dark:text-gray-300">
@@ -307,7 +307,8 @@
                                         <span
                                             class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium {{ $statusClass }}">
                                             <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
-                                            {{ $ticket->ticket_status ?? 'Unknown' }}
+                                            {{-- {{ $ticket->ticket_status ?? 'Unknown' }} --}}
+                                            {{ __('messages.' . Str::slug($ticket->ticket_status, '_')) }}
                                         </span>
                                     </td>
 
@@ -329,7 +330,8 @@
 
                                         <span
                                             class="inline-flex rounded-full px-3 py-1 text-xs font-semibold {{ $priorityBadge }}">
-                                            {{ $ticket->priority ?? 'Medium' }}
+                                            {{-- {{ $ticket->priority ?? 'Medium' }} --}}
+                                            {{ __('messages.' . Str::slug($ticket->priority, '_')) }}
                                         </span>
                                     </td>
 
@@ -341,11 +343,11 @@
                                                 </span>
                                             @empty
                                                 <span class="text-sm text-gray-400">
-                                                    Unassigned
+                                                    {{ __('messages.unassigned') }}
                                                 </span>
                                             @endforelse
 
-                                            <a href="{{ route('tickets.show', $ticket->id) }}" title="View Ticket"
+                                            <a href="{{ route('tickets.show', $ticket->id) }}" title="{{ __('messages.view_ticket') }}"
                                                 class="group flex h-9 w-9 items-center justify-center rounded-lg border border-purple-100 bg-purple-50 text-purple-600 transition hover:border-purple-200 hover:bg-purple-600 hover:text-white dark:border-purple-500/20 dark:bg-purple-500/10 dark:text-purple-400 dark:hover:bg-purple-500 dark:hover:text-white">
                                                 <svg class="h-4 w-4 transition-transform group-hover:scale-110"
                                                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -362,11 +364,11 @@
                                 <tr>
                                     <td colspan="6" class="px-6 py-12 text-center">
                                         <p class="text-sm font-medium text-gray-500">
-                                            No tickets found.
+                                            {{ __('messages.no_tickets_found') }}
                                         </p>
 
                                         <p class="mt-1 text-xs text-gray-400">
-                                            Create a new ticket to get started.
+                                            {{ __('messages.create_a_new_ticket_to_get_started') }}
                                         </p>
                                     </td>
                                 </tr>
@@ -380,19 +382,19 @@
         <div
             class="flex flex-col gap-4 border-t border-gray-100 px-6 py-4 sm:flex-row sm:items-center sm:justify-between dark:border-gray-800">
             <p class="text-sm text-gray-500 dark:text-gray-400">
-                Showing
+                {{ __('messages.showing') }}
                 <span class="font-medium text-gray-800 dark:text-white">
                     {{ $recentTickets->firstItem() ?? 0 }}
                 </span>
-                to
+                {{ __('messages.to') }}
                 <span class="font-medium text-gray-800 dark:text-white">
                     {{ $recentTickets->lastItem() ?? 0 }}
                 </span>
-                of
+                {{ __('messages.of') }}
                 <span class="font-medium text-gray-800 dark:text-white">
                     {{ $recentTickets->total() }}
                 </span>
-                active tickets
+                {{ __('messages.active_tickets') }}
             </p>
 
             @if ($recentTickets->hasPages())

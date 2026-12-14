@@ -1,16 +1,22 @@
 @php
     use Illuminate\Support\Facades\Auth;
-    use Illuminate\Support\Facades\Storage;
 
     $isAdmin = Auth::guard('web')->check();
     $isCustomer = Auth::guard('customer')->check();
 
-    $account = $isAdmin ? Auth::guard('web')->user() : Auth::guard('customer')->user();
+    $account = $isAdmin
+        ? Auth::guard('web')->user()
+        : Auth::guard('customer')->user();
 
-    $displayName = $isAdmin ? $account->name ?? 'Administrator' : ($account->pic ?: $account->username ?? 'Customer');
+    $displayName = $isAdmin
+        ? ($account->name ?? __('messages.administrator'))
+        : ($account->pic ?: ($account->username ?? __('messages.customer')));
 
     $displayEmail = $account->email ?? '';
-    $displayRole = $isAdmin ? 'Administrator' : 'Customer';
+
+    $displayRole = $isAdmin
+        ? __('messages.administrator')
+        : __('messages.customer');
 
     $avatar = collect(explode(' ', trim($displayName)))
         ->filter()
@@ -25,22 +31,23 @@
         <button onclick="toggleSidebar()"
             class="rounded-lg border border-gray-200 p-2 text-gray-600 hover:bg-gray-50 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-800 lg:hidden">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 6h16M4 12h16M4 18h16" />
             </svg>
         </button>
         <div>
             <h2 class="text-lg font-semibold text-gray-800 dark:text-white">
-                @yield('page-title', 'Dashboard')
+                @yield('page-title', __('messages.dashboard'))
             </h2>
             <p class="text-xs text-gray-400">
-                Welcome to AsnetDesk
+                {{ __('messages.welcome_to_asnetdesk') }}
             </p>
         </div>
     </div>
     <div class="flex items-center gap-3">
         <button id="themeToggle" onclick="toggleTheme()"
             class="rounded-full p-2 text-gray-500 transition hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
-            title="Toggle Dark Mode">
+            title="{{ __('messages.toggle_dark_mode') }}">
             <svg id="sunIcon" class="hidden h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="4" stroke-width="2" />
                 <path stroke-linecap="round" stroke-width="2"
@@ -51,24 +58,47 @@
                     d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" />
             </svg>
         </button>
-        {{-- <button
-            class="relative rounded-full p-2 text-gray-500 transition hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
-            title="Notifications">
 
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                    d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
-            </svg>
+        <div
+            class="flex items-center gap-1 rounded-xl border border-gray-200 bg-gray-50 p-1 dark:border-gray-800 dark:bg-gray-900">
 
-            <span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-error-500"></span>
-        </button> --}}
+            <form action="{{ route('language.switch', 'id') }}" method="POST">
+                @csrf
+
+                <button type="submit"
+                    aria-label="Bahasa Indonesia"
+                    @if (app()->getLocale() === 'id') aria-current="true" @endif
+                    class="rounded-lg px-2.5 py-1.5 text-xs font-semibold transition
+                    {{ app()->getLocale() === 'id'
+                        ? 'bg-brand-500 text-white shadow-sm'
+                        : 'text-gray-500 hover:bg-gray-200 dark:text-gray-400 dark:hover:bg-gray-800' }}">
+                    ID
+                </button>
+            </form>
+
+            <form action="{{ route('language.switch', 'en') }}" method="POST">
+                @csrf
+
+                <button type="submit"
+                    aria-label="English"
+                    @if (app()->getLocale() === 'en') aria-current="true" @endif
+                    class="rounded-lg px-2.5 py-1.5 text-xs font-semibold transition
+                    {{ app()->getLocale() === 'en'
+                        ? 'bg-brand-500 text-white shadow-sm'
+                        : 'text-gray-500 hover:bg-gray-200 dark:text-gray-400 dark:hover:bg-gray-800' }}">
+                    EN
+                </button>
+            </form>
+        </div>
+
         <div class="relative" id="userDropdown">
             <button type="button" onclick="toggleUserDropdown()"
                 class="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-gray-100 dark:hover:bg-gray-800">
                 <div class="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-brand-100 dark:bg-brand-500/15">
 
                     @if (!empty($account->photo))
-                        <img src="{{ asset('storage/' . $account->photo) }}" alt="{{ $displayName }}"
+                        <img src="{{ asset('storage/' . $account->photo) }}"
+                            alt="{{ $displayName }}"
                             class="h-full w-full object-cover"
                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
 
@@ -93,9 +123,10 @@
                     </p>
                 </div>
                 <svg id="dropdownChevron"
-                    class="hidden h-4 w-4 text-gray-400 transition-transform duration-200 sm:block" fill="none"
-                    stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    class="hidden h-4 w-4 text-gray-400 transition-transform duration-200 sm:block"
+                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 9l-7 7-7-7" />
                 </svg>
             </button>
             <div id="userDropdownMenu"
@@ -118,11 +149,14 @@
                         <a href="{{ route('customer.profile') }}"
                             class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
 
-                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="1.8"
                                     d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m8-10a4 4 0 100-8 4 4 0 000 8z" />
                             </svg>
-                            My Profile
+
+                            {{ __('messages.my_profile') }}
                         </a>
                     </div>
                 @endif
@@ -132,11 +166,15 @@
                         @csrf
                         <button type="submit"
                             class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-500 transition hover:bg-red-50 dark:hover:bg-red-500/10">
-                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="1.8"
                                     d="M15 17l5-5-5-5M20 12H9m4 5v1a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h5a2 2 0 012 2v1" />
                             </svg>
-                            Sign Out
+
+                            {{ __('messages.sign_out') }}
                         </button>
                     </form>
                 </div>

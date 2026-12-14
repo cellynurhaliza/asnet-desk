@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Ticket Detail')
-@section('page-title', 'Ticket Detail')
+@section('title', __('messages.ticket_detail'))
+@section('page-title', __('messages.ticket_detail'))
 
 @section('content')
     @php
@@ -39,12 +39,12 @@
                     </h3>
 
                     <span class="rounded-full px-3 py-1 text-xs font-medium {{ $statusClass }}">
-                        {{ $status }}
+                        {{ __('messages.' . \Illuminate\Support\Str::slug($status, '_')) }}
                     </span>
                 </div>
 
                 <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                    Ticket #{{ str_pad($ticket->id, 5, '0', STR_PAD_LEFT) }}
+                    {{ __('messages.ticket') }} #{{ $ticket->ticket_code }}
                 </p>
             </div>
 
@@ -54,8 +54,7 @@
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                 </svg>
-
-                Back to My Tickets
+                {{ __('messages.back_to_my_tickets') }}
             </a>
         </div>
 
@@ -64,11 +63,11 @@
             <div class="mb-5 flex items-center justify-between">
                 <div>
                     <h4 class="font-semibold text-gray-800 dark:text-white">
-                        Ticket Overview
+                        {{ __('messages.ticket_overview') }}
                     </h4>
 
                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                        Current information about your support request.
+                        {{ __('messages.current_information_about_your_support_request') }}
                     </p>
                 </div>
 
@@ -85,16 +84,17 @@
 
                 <div>
                     <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                        Ticket ID
+                        {{ __('messages.ticket_id') }}
                     </p>
                     <p class="mt-2 text-sm font-semibold text-gray-800 dark:text-white">
-                        #{{ str_pad($ticket->id, 5, '0', STR_PAD_LEFT) }}
+                        {{-- #{{ str_pad($ticket->id, 5, '0', STR_PAD_LEFT) }} --}}
+                        #{{ $ticket->ticket_code }}
                     </p>
                 </div>
 
                 <div>
                     <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                        Category
+                        {{ __('messages.category') }}
                     </p>
                     <p class="mt-2 text-sm font-semibold text-gray-800 dark:text-white">
                         {{ $ticket->category?->category_name ?? '-' }}
@@ -103,47 +103,47 @@
 
                 <div>
                     <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                        Reporting Time
+                        {{ __('messages.reporting_time') }}
                     </p>
                     <p class="mt-2 text-sm font-semibold text-gray-800 dark:text-white">
-                        {{ $ticket->reporting_time?->format('d M Y, H:i') ?? '-' }}
+                        {{ $ticket->reporting_time?->locale(app()->getLocale())->translatedFormat('d M Y, H:i') ?? '-' }}
                     </p>
                 </div>
 
                 <div>
                     <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                        Issue Started
+                        {{ __('messages.issue_started') }}
                     </p>
                     <p class="mt-2 text-sm font-semibold text-gray-800 dark:text-white">
-                        {{ $ticket->incident_started_at?->format('d M Y, H:i') ?? '-' }}
+                        {{ $ticket->incident_started_at?->locale(app()->getLocale())->translatedFormat('d M Y, H:i') ?? '-' }}
                     </p>
                 </div>
 
                 <div>
                     <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                        Ticket Priority
+                        {{ __('messages.ticket_priority') }}
                     </p>
                     <div class="mt-2">
                         <span class="inline-flex rounded-full px-3 py-1 text-xs font-medium {{ $priorityClass }}">
-                            {{ $priority }}
+                            {{ __('messages.' . strtolower($priority)) }}
                         </span>
                     </div>
                 </div>
 
                 <div>
                     <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                        Ticket Status
+                        {{ __('messages.ticket_status') }}
                     </p>
                     <div class="mt-2">
                         <span class="inline-flex rounded-full px-3 py-1 text-xs font-medium {{ $statusClass }}">
-                            {{ $status }}
+                            {{ __('messages.' . \Illuminate\Support\Str::slug($status, '_')) }}
                         </span>
                     </div>
                 </div>
 
                 <div>
                     <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                        Assigned Technicians
+                        {{ __('messages.assigned_technicians') }}
                     </p>
 
                     <div class="mt-2 flex flex-wrap gap-2">
@@ -159,7 +159,7 @@
                             </span>
                         @empty
                             <span class="text-sm text-gray-400">
-                                Not Assigned Yet
+                                {{ __('messages.not_assigned_yet') }}
                             </span>
                         @endforelse
                     </div>
@@ -181,10 +181,10 @@
 
                 <div>
                     <h4 class="font-semibold text-gray-800 dark:text-white">
-                        Complaint Details
+                        {{ __('messages.complaint_details') }}
                     </h4>
                     <p class="text-xs text-gray-500 dark:text-gray-400">
-                        Description of the reported issue.
+                        {{ __('messages.description_of_the_reported_issue') }}
                     </p>
                 </div>
             </div>
@@ -207,10 +207,10 @@
 
                 <div>
                     <h4 class="font-semibold text-gray-800 dark:text-white">
-                        Response / Action
+                        {{ __('messages.response_/_action') }}
                     </h4>
                     <p class="text-xs text-gray-500 dark:text-gray-400">
-                        Updates and resolution from the support team.
+                        {{ __('messages.updates_and_resolution_from_the_support_team') }}
                     </p>
                 </div>
             </div>
@@ -226,19 +226,19 @@
                     <div
                         class="border-b border-amber-200 bg-amber-50 px-6 py-5 dark:border-amber-500/30 dark:bg-amber-500/10">
                         <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                            Ticket Resolution Confirmation
+                            {{ __('messages.ticket_resolution_confirmation') }}
                         </h3>
 
                         <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">
-                            Our team has completed the handling process.
-                            Please confirm whether your issue has been resolved.
+                            {{ __('messages.our_team_has_completed_the_handling_process') }}
+                            {{ __('messages.please_confirm_whether_your_issue_has_been_resolved') }}
                         </p>
                     </div>
 
                     <div class="space-y-4 p-6">
 
                         <p class="font-medium text-gray-800 dark:text-white">
-                            Has your issue been resolved?
+                            {{ __('messages.has_your_issue_been_resolved') }}?
                         </p>
 
                         <form action="{{ route('customer.tickets.resolution', $ticket->id) }}" method="POST"
@@ -254,10 +254,10 @@
 
                                     <div>
                                         <p class="font-medium text-green-600">
-                                            Yes, My Issue Is Resolved
+                                            {{ __('messages.yes,_my_issue_is_resolved') }}
                                         </p>
                                         <p class="text-xs text-gray-500">
-                                            The issue has been completely resolved.
+                                            {{ __('messages.the_issue_has_been_completely_resolved') }}
                                         </p>
                                     </div>
                                 </label>
@@ -269,10 +269,10 @@
 
                                     <div>
                                         <p class="font-medium text-red-600">
-                                            No, The Issue Still Persists
+                                            {{ __('messages.no,_the_issue_still_persists') }}
                                         </p>
                                         <p class="text-xs text-gray-500">
-                                            The issue has not been completely resolved.
+                                            {{ __('messages.the_issue_has_not_been_completely_resolved') }}
                                         </p>
                                     </div>
                                 </label>
@@ -282,12 +282,12 @@
                             <div id="resolutionNoteContainer" class="mt-5 hidden">
 
                                 <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                                    Please Describe the Remaining Issue
+                                    {{ __('messages.please_describe_the_remaining_issue') }}
                                     <span class="text-red-500">*</span>
                                 </label>
 
                                 <textarea name="customer_resolution_note" id="customer_resolution_note" rows="4" maxlength="5000"
-                                    placeholder="Explain which part of the issue has not been resolved..."
+                                    placeholder="{{ __('messages.explain_which_part_of_the_issue_has_not_been_resolved') }}..."
                                     class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 outline-none focus:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">{{ old('customer_resolution_note') }}</textarea>
 
                                 @error('customer_resolution_note')
@@ -303,7 +303,7 @@
                             <div class="mt-5 flex justify-end">
                                 <button type="submit"
                                     class="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-600">
-                                    Submit Confirmation
+                                    {{ __('messages.submit_confirmation') }}
                                 </button>
                             </div>
 
@@ -315,7 +315,7 @@
             @if ($ticket->customer_confirmation_status === 'Not Resolved' && $ticket->customer_resolution_note)
                 <div class="rounded-xl border border-red-200 bg-red-50 p-5 dark:border-red-500/30 dark:bg-red-500/10">
                     <h3 class="font-semibold text-red-700 dark:text-red-400">
-                        Your Issue Is Still Unresolved
+                        {{ __('messages.your_issue_is_still_unresolved') }}
                     </h3>
 
                     <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
@@ -323,7 +323,7 @@
                     </p>
 
                     <p class="mt-3 text-xs text-gray-500">
-                        Your feedback has been submitted to the administrator.
+                        {{ __('messages.your_feedback_has_been_submitted_to_the_administrator') }}
                     </p>
                 </div>
             @endif
@@ -364,7 +364,7 @@
                         {{ $ticket->action }}</p>
                 @else
                     <p class="text-sm italic text-gray-400">
-                        No response or action has been recorded yet.
+                        {{ __('messages.no_response_or_action_has_been_recorded_yet') }}
                     </p>
                 @endif
             </div>
@@ -375,16 +375,16 @@
             <div class="mb-5 flex items-center justify-between">
                 <div>
                     <h4 class="font-semibold text-gray-800 dark:text-white">
-                        Activity History
+                        {{ __('messages.activity_history') }}
                     </h4>
                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                        Track the progress and updates of your ticket.
+                        {{ __('messages.track_the_progress_and_updates_of_your_ticket') }}
                     </p>
                 </div>
 
                 <span
                     class="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
-                    {{ $ticket->activities->where('activity_type', '!=', 'Note Added')->count() }} Activities
+                    {{ $ticket->activities->where('activity_type', '!=', 'Note Added')->count() }} {{ __('messages.activities') }}
                 </span>
             </div>
 
@@ -395,7 +395,7 @@
                         <div class="relative flex w-7 shrink-0 justify-center">
                             <span
                                 class="relative z-10 mt-1 h-3 w-3 rounded-full ring-4
-                        {{ in_array($activity->activity_type, ['Photos Uploaded', 'Photo Uploaded'])
+                        {{ $activity->hasPhotos()
                             ? 'bg-blue-500 ring-green-50 dark:ring-green-500/10'
                             : 'bg-blue-500 ring-blue-50 dark:ring-blue-500/10' }}">
                             </span>
@@ -408,7 +408,7 @@
                         <div class="min-w-0 flex-1">
                             <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
                                 <span class="text-sm font-semibold text-gray-800 dark:text-white">
-                                    {{ $activity->performed_by ?? 'Administrator' }}
+                                    {{ $activity->performed_by ?? __('messages.administrator') }}
                                 </span>
 
                                 <span class="text-xs text-gray-400">·</span>
@@ -423,12 +423,12 @@
                                 {{ $activity->description }}
                             </p>
 
-                            @if (in_array($activity->activity_type, ['Photos Uploaded', 'Photo Uploaded']) && $activity->photos->isNotEmpty())
+                            @if ($activity->hasPhotos())
                                 <div class="mt-3 flex flex-wrap gap-3">
                                     @foreach ($activity->photos as $photo)
                                         <button type="button" onclick="openTicketPhoto(@js(asset('storage/' . $photo->photo_path)))"
                                             class="group overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700">
-                                            <img src="{{ asset('storage/' . $photo->photo_path) }}" alt="Ticket Photo"
+                                            <img src="{{ asset('storage/' . $photo->photo_path) }}" alt="{{ __('messages.ticket_photo') }}"
                                                 class="h-24 w-24 object-cover transition duration-200 group-hover:scale-105">
                                         </button>
                                     @endforeach
@@ -436,7 +436,7 @@
                             @endif
 
                             <p class="mt-2 text-xs text-gray-400">
-                                {{ $activity->created_at?->format('d M Y, H:i') ?? '-' }}
+                                {{ $activity->created_at?->locale(app()->getLocale())->translatedFormat('d M Y, H:i') }}
                             </p>
                         </div>
 
@@ -445,7 +445,7 @@
                     <div
                         class="rounded-xl border border-dashed border-gray-200 px-4 py-8 text-center dark:border-gray-700">
                         <p class="text-sm text-gray-400">
-                            No activity history available.
+                            {{ __('messages.no_activity_history_available') }}
                         </p>
                     </div>
                 @endforelse
@@ -464,7 +464,7 @@
                     </svg>
                 </button>
 
-                <img id="ticketPhotoPreview" src="" alt="Ticket Photo Preview"
+                <img id="ticketPhotoPreview" src="" alt="{{ __('messages.ticket_photo_preview') }}"
                     class="max-h-[85vh] max-w-full rounded-xl object-contain shadow-2xl">
             </div>
         </div>

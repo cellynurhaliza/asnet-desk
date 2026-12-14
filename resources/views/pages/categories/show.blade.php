@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Category Details')
-@section('page-title', 'Category Details')
+@section('title', __('messages.category_details'))
+@section('page-title', __('messages.category_details'))
 
 @section('content')
     <div class="space-y-5">
@@ -9,10 +9,10 @@
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    Category Details
+                    {{ __('messages.category_details') }}
                 </h3>
                 <p class="mt-1 text-sm text-gray-400">
-                    View category information and settings.
+                    {{ __('messages.view_category_information_and_settings') }}
                 </p>
             </div>
 
@@ -26,8 +26,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round"
                             stroke-width="2" d="M19 12H5m7 7-7-7 7-7" />
                     </svg>
-
-                    Back
+                    {{ __('messages.back') }}
                 </a>
 
                 <a href="{{ route('categories.edit', $category->id) }}"
@@ -39,8 +38,7 @@
                             stroke-width="2"
                             d="M16.862 4.487l2.651 2.651M8 16l3.5-.5L19.5 7.5a2.121 2.121 0 00-3-3L6.5 14.5 6 18l2-.5z" />
                     </svg>
-
-                    Edit Category
+                    {{ __('messages.edit_category') }}
                 </a>
             </div>
         </div>
@@ -68,7 +66,7 @@
                         </h2>
 
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                            Category ID: #{{ $category->id }}
+                            {{ __('messages.category_id') }}: #{{ $category->id }}
                         </p>
                     </div>
 
@@ -76,12 +74,12 @@
                         @if ($category->active_category)
                             <span class="inline-flex items-center gap-2 rounded-full bg-success-50 px-3 py-1.5 text-xs font-medium text-success-600 dark:bg-success-500/10 dark:text-success-400">
                                 <span class="h-2 w-2 rounded-full bg-success-500"></span>
-                                Active
+                                {{ __('messages.active') }}
                             </span>
                         @else
                             <span class="inline-flex items-center gap-2 rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                                 <span class="h-2 w-2 rounded-full bg-gray-400"></span>
-                                Inactive
+                                {{ __('messages.inactive') }}
                             </span>
                         @endif
                     </div>
@@ -93,11 +91,11 @@
 
                 <div class="mb-6">
                     <h3 class="text-base font-semibold text-gray-800 dark:text-white">
-                        Category Information
+                        {{ __('messages.category_information') }}
                     </h3>
 
                     <p class="mt-1 text-sm text-gray-400">
-                        Basic information and configuration of this category.
+                        {{ __('messages.basic_information_and_configuration_of_this_category') }}
                     </p>
                 </div>
 
@@ -105,7 +103,7 @@
 
                     <div>
                         <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                            Category Name
+                            {{ __('messages.category_name') }}
                         </p>
 
                         <p class="mt-2 text-sm font-medium text-gray-800 dark:text-white">
@@ -115,7 +113,7 @@
 
                     <div>
                         <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                            Performance Order
+                            {{ __('messages.performance_order') }}
                         </p>
 
                         <p class="mt-2 text-sm font-medium text-gray-800 dark:text-white">
@@ -125,11 +123,11 @@
 
                     <div>
                         <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                            Category Status
+                            {{ __('messages.category_status') }}
                         </p>
 
                         <p class="mt-2 text-sm font-medium text-gray-800 dark:text-white">
-                            {{ $category->active_category ? 'Active' : 'Inactive' }}
+                            {{ $category->active_category ? __('messages.active') : __('messages.inactive') }}
                         </p>
                     </div>
 
@@ -139,11 +137,11 @@
 
                 <div class="mb-6">
                     <h3 class="text-base font-semibold text-gray-800 dark:text-white">
-                        System Information
+                        {{ __('messages.system_information') }}
                     </h3>
 
                     <p class="mt-1 text-sm text-gray-400">
-                        Record creation and update information.
+                        {{ __('messages.record_creation_and_update_information') }}
                     </p>
                 </div>
 
@@ -151,7 +149,7 @@
 
                     <div>
                         <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                            Created At
+                            {{ __('messages.created_at') }}
                         </p>
 
                         <p class="mt-2 text-sm font-medium text-gray-800 dark:text-white">
@@ -163,7 +161,7 @@
 
                     <div>
                         <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                            Last Updated
+                            {{ __('messages.last_updated') }}
                         </p>
 
                         <p class="mt-2 text-sm font-medium text-gray-800 dark:text-white">

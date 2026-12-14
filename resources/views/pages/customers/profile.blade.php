@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'My Profile')
-@section('page-title', 'My Profile')
+@section('title', __('messages.my_profile'))
+@section('page-title', __('messages.my_profile'))
 
 @section('content')
     @php
@@ -50,7 +50,7 @@
                     <div class="mt-3 flex flex-wrap items-center gap-2">
                         <span
                             class="rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
-                            Customer
+                            {{ __('messages.customer') }}
                         </span>
 
                         <span
@@ -71,10 +71,10 @@
 
                 <div class="border-b border-gray-200 px-6 py-5 dark:border-gray-800">
                     <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                        Personal Information
+                        {{ __('messages.personal_information') }}
                     </h3>
                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                        Update your personal contact information.
+                        {{ __('messages.update_your_personal_contact_information') }}
                     </p>
                 </div>
 
@@ -82,7 +82,7 @@
 
                     <div>
                         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Customer Name
+                            {{ __('messages.customer_name') }}
                         </label>
 
                         <input type="text" value="{{ $customer->username }}" readonly
@@ -91,11 +91,11 @@
 
                     <div>
                         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Person in Charge (PIC)
+                            PIC
                         </label>
 
                         <input type="text" name="pic" value="{{ old('pic', $customer->pic) }}"
-                            placeholder="Enter person in charge name"
+                            placeholder="{{ __('messages.enter_person_in_charge_name') }}"
                             class="h-11 w-full rounded-lg border border-gray-300 bg-white px-4 text-sm text-gray-800 outline-none focus:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
 
                         @error('pic')
@@ -105,10 +105,10 @@
 
                     <div>
                         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Email Address <span class="text-red-500">*</span>
+                            {{ __('messages.email_address') }} <span class="text-red-500">*</span>
                         </label>
 
-                        <input type="email" name="email" value="{{ old('email', $customer->email) }}" required
+                        <input type="email" name="email" value="{{ old('email', $customer->email) }}" required placeholder="{{ __('messages.example@email.com') }}"
                             class="h-11 w-full rounded-lg border border-gray-300 bg-white px-4 text-sm text-gray-800 outline-none focus:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
 
                         @error('email')
@@ -118,11 +118,11 @@
 
                     <div>
                         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Phone Number
+                            {{ __('messages.phone_number') }}
                         </label>
 
                         <input type="text" name="phone_number"
-                            value="{{ old('phone_number', $customer->phone_number) }}" placeholder="Enter phone number"
+                            value="{{ old('phone_number', $customer->phone_number) }}" placeholder="{{ __('messages.enter_phone_number') }}"
                             class="h-11 w-full rounded-lg border border-gray-300 bg-white px-4 text-sm text-gray-800 outline-none focus:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
 
                         @error('phone_number')
@@ -132,7 +132,7 @@
 
                     <div>
                         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Current Password
+                            {{ __('messages.current_password') }}
                         </label>
 
                         <div class="relative">
@@ -154,17 +154,17 @@
 
                         @if (!$customerPassword)
                             <p class="mt-1 text-xs text-yellow-600 dark:text-yellow-400">
-                                Your existing password cannot be displayed. Please set a new password below.
+                                {{ __('messages.your_existing_password_cannot_be_displayed_please_set_a_new_password_below') }}
                             </p>
                         @endif
                     </div>
 
                     <div class="md:col-span-2">
                         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Address
+                            {{ __('messages.address') }}
                         </label>
 
-                        <textarea name="address" rows="3" placeholder="Enter your address"
+                        <textarea name="address" rows="3" placeholder="{{ __('messages.enter_your_address') }}"
                             class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 outline-none focus:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">{{ old('address', $customer->address) }}</textarea>
 
                         @error('address')
@@ -180,7 +180,7 @@
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 13 4 4L19 7" />
                         </svg>
-                        Save Changes
+                        {{ __('messages.save_changes') }}
                     </button>
                 </div>
             </div>
@@ -190,10 +190,10 @@
 
             <div class="border-b border-gray-200 px-6 py-5 dark:border-gray-800">
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    Change Password
+                    {{ __('messages.change_password') }}
                 </h3>
                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Set a new password for your account.
+                    {{ __('messages.set_a_new_password_for_your_account') }}
                 </p>
             </div>
 
@@ -206,12 +206,12 @@
                     {{-- New Password --}}
                     <div>
                         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            New Password <span class="text-red-500">*</span>
+                            {{ __('messages.new_password') }} <span class="text-red-500">*</span>
                         </label>
 
                         <div class="relative">
                             <input type="password" id="new_password" name="password" required minlength="6"
-                                autocomplete="new-password" placeholder="Enter new password"
+                                autocomplete="new-password" placeholder="{{ __('messages.enter_new_password') }}"
                                 class="h-11 w-full rounded-lg border border-gray-300 bg-white px-4 pr-12 text-sm text-gray-800 outline-none focus:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
 
                             <button type="button" onclick="togglePassword('new_password', 'new_password_icon')"
@@ -234,12 +234,12 @@
                     {{-- Confirm Password --}}
                     <div>
                         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Confirm New Password <span class="text-red-500">*</span>
+                            {{ __('messages.confirm_new_password') }} <span class="text-red-500">*</span>
                         </label>
 
                         <div class="relative">
                             <input type="password" id="confirm_password" name="password_confirmation" required
-                                minlength="6" autocomplete="new-password" placeholder="Confirm new password"
+                                minlength="6" autocomplete="new-password" placeholder="{{ __('messages.confirm_new_password') }}"
                                 class="h-11 w-full rounded-lg border border-gray-300 bg-white px-4 pr-12 text-sm text-gray-800 outline-none focus:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
 
                             <button type="button" onclick="togglePassword('confirm_password', 'confirm_password_icon')"
@@ -260,7 +260,7 @@
                 <div class="flex justify-end border-t border-gray-200 px-6 py-4 dark:border-gray-800">
                     <button type="submit"
                         class="inline-flex items-center gap-2 rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-600">
-                        Update Password
+                        {{ __('messages.update_password') }}
                     </button>
                 </div>
             </form>
@@ -295,10 +295,10 @@
 
             <div class="border-b border-gray-200 px-6 py-5 dark:border-gray-800">
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    Account Information
+                    {{ __('messages.account_information') }}
                 </h3>
                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Your account information managed by the administrator.
+                    {{ __('messages.your_account_information_managed_by_the_administrator') }}
                 </p>
             </div>
 
@@ -306,7 +306,7 @@
 
                 <div>
                     <label class="mb-2 block text-sm font-medium text-gray-500 dark:text-gray-400">
-                        Service Type
+                        {{ __('messages.service_type') }}
                     </label>
 
                     <input type="text" value="{{ $customer->service_type ?: '-' }}" readonly
@@ -315,7 +315,7 @@
 
                 <div>
                     <label class="mb-2 block text-sm font-medium text-gray-500 dark:text-gray-400">
-                        Account Type
+                        {{ __('messages.account_type') }}
                     </label>
 
                     <input type="text" value="{{ $customer->account_type ?: '-' }}" readonly
@@ -324,7 +324,7 @@
 
                 <div>
                     <label class="mb-2 block text-sm font-medium text-gray-500 dark:text-gray-400">
-                        Account Status
+                        {{ __('messages.account_status') }}
                     </label>
 
                     <div class="flex h-11 items-center">
@@ -337,10 +337,10 @@
 
                 <div>
                     <label class="mb-2 block text-sm font-medium text-gray-500 dark:text-gray-400">
-                        Member Since
+                        {{ __('messages.member_since') }}
                     </label>
 
-                    <input type="text" value="{{ $customer->created_at?->format('d M Y') ?? '-' }}" readonly
+                    <input type="text" value="{{ $customer->created_at?->translatedFormat('d M Y') ?? '-' }}" readonly
                         class="h-11 w-full cursor-not-allowed rounded-lg border border-gray-200 bg-gray-50 px-4 text-sm text-gray-500 dark:border-gray-800 dark:bg-gray-800 dark:text-gray-400">
                 </div>
 

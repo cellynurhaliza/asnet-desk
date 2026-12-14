@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Create Ticket')
-@section('page-title', 'Create Ticket')
+@section('title', __('messages.create_ticket') )
+@section('page-title', __('messages.create_ticket'))
 
 @section('content')
 
@@ -16,10 +16,10 @@
                 <div class="flex items-center justify-between border-b border-gray-200 px-6 py-5 dark:border-gray-800">
                     <div>
                         <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                            Create New Ticket
+                            {{ __('messages.create_new_ticket') }}
                         </h3>
                         <p class="mt-1 text-sm text-gray-400">
-                            Enter customer information and ticket details.
+                            {{ __('messages.enter_customer_information_and_ticket_details') }}
                         </p>
                     </div>
 
@@ -34,11 +34,11 @@
                     <div>
                         <div class="mb-3 flex items-center justify-between">
                             <label class="text-sm font-semibold text-gray-700 dark:text-gray-200">
-                                Customer <span class="text-error-500">*</span>
+                                {{ __('messages.customer') }} <span class="text-error-500">*</span>
                             </label>
 
                             <span class="text-xs text-gray-400">
-                                {{ $customers->count() }} customers
+                                {{ $customers->count() }} {{ __('messages.customers') }}
                             </span>
                         </div>
 
@@ -50,7 +50,7 @@
                             </svg>
 
                             <input type="text" id="customerSearch"
-                                placeholder="Search customer name, username, or phone number..." autocomplete="off"
+                                placeholder="{{ __('messages.search_customer_name,_username,_or_phone_number') }}..." autocomplete="off"
                                 class="w-full rounded-lg border border-gray-200 bg-white py-2.5 pl-10 pr-4 text-sm text-gray-700 outline-none transition placeholder:text-gray-400 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
                         </div>
 
@@ -81,7 +81,7 @@
                                 </label>
                             @empty
                                 <div class="col-span-full py-4 text-center text-sm text-gray-400">
-                                    No customers available.
+                                    {{ __('messages.no_customers_available') }}
                                 </div>
                             @endforelse
                         </div>
@@ -90,14 +90,14 @@
                             class="mt-3 hidden rounded-lg border border-dashed border-gray-300 p-4 text-center dark:border-gray-700">
 
                             <p class="text-sm text-gray-500 dark:text-gray-400">
-                                Customer not found.
+                                {{ __('messages.customer_not_found') }}
                             </p>
 
                             <button type="button" id="addNewCustomerButton"
                                 class="mt-3 inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-600">
 
                                 <span>+</span>
-                                Add New Customer
+                                {{ __('messages.add_new_customer') }}
                             </button>
                         </div>
 
@@ -107,7 +107,7 @@
                             <div class="flex items-center justify-between gap-3">
                                 <div>
                                     <p class="text-xs text-gray-500 dark:text-gray-400">
-                                        New customer selected
+                                        {{ __('messages.new_customer_selected') }}
                                     </p>
 
                                     <p id="newCustomerPreviewName"
@@ -117,7 +117,7 @@
 
                                 <button type="button" id="cancelNewCustomer"
                                     class="text-xs font-medium text-red-500 hover:text-red-600">
-                                    Cancel
+                                    {{ __('messages.cancel') }}
                                 </button>
                             </div>
                         </div>
@@ -135,19 +135,19 @@
 
                     <div>
                         <h4 class="mb-4 text-sm font-semibold text-gray-800 dark:text-white">
-                            Ticket Information
+                            {{ __('messages.ticket_information') }}
                         </h4>
 
                         <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
 
                             <div>
                                 <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                                    Category <span class="text-error-500">*</span>
+                                    {{ __('messages.category') }} <span class="text-error-500">*</span>
                                 </label>
 
                                 <select name="category_id" required
                                     class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 outline-none transition focus:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
-                                    <option value="">Select Category</option>
+                                    <option value="">-- {{ __('messages.select_category') }} --</option>
 
                                     @foreach ($categories as $category)
                                         <option value="{{ $category->id }}" @selected(old('category_id') == $category->id)>
@@ -163,17 +163,17 @@
 
                             <div>
                                 <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                                    Ticket Status
+                                    {{ __('messages.ticket_status') }}
                                 </label>
 
                                 <div
                                     class="flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-4 py-2.5 dark:border-gray-700 dark:bg-gray-900">
                                     <span class="h-2 w-2 rounded-full bg-blue-500"></span>
                                     <span class="text-sm font-semibold text-blue-600 dark:text-blue-400">
-                                        New
+                                        {{ __('messages.new') }}
                                     </span>
                                     <span class="ml-auto text-xs text-gray-400">
-                                        Default Status
+                                        {{ __('messages.default_status') }}
                                     </span>
                                 </div>
                             </div>
@@ -185,20 +185,19 @@
 
                         <div>
                             <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                                Customer Complaint
+                                {{ __('messages.customer_complaint') }}
                             </label>
 
-                            <textarea id="complaintDetails" name="complaint_details" rows="3" placeholder="Enter customer complaint..."
+                            <textarea id="complaintDetails" name="complaint_details" rows="3" placeholder="{{ __('messages.enter_customer_complaint') }}..."
                                 class="w-full rounded-lg border border-gray-300 px-4 py-3 dark:border-gray-700 dark:bg-gray-800 dark:text-white"></textarea>
 
                             <div id="complaintChips" class="mb-3 flex flex-wrap gap-2">
                                 <button type="button" data-value="LOS"
                                     class="choice-chip rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-600 transition hover:border-brand-400 dark:border-gray-700 dark:text-gray-300 dark:peer-checked:bg-brand-500/10 dark:peer-checked:text-brand-400">LOS</button>
-                                <button type="button" data-value="Disconnected"
-                                    class="choice-chip rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-600 transition hover:border-brand-400 dark:border-gray-700 dark:text-gray-300">Disconnected</button>
-                                <button type="button" data-value="Slow Connection"
-                                    class="choice-chip rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-600 transition hover:border-brand-400 dark:border-gray-700 dark:text-gray-300">Slow
-                                    Connection</button>
+                                <button type="button" data-value="{{ __('messages.disconnected') }}"
+                                    class="choice-chip rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-600 transition hover:border-brand-400 dark:border-gray-700 dark:text-gray-300">{{ __('messages.disconnected') }}</button>
+                                <button type="button" data-value="{{ __('messages.slow_connection') }}"
+                                    class="choice-chip rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-600 transition hover:border-brand-400 dark:border-gray-700 dark:text-gray-300">{{ __('messages.slow_connection') }}</button>
                             </div>
 
                             <div id="complaintInputs"></div>
@@ -206,18 +205,17 @@
 
                         <div>
                             <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                                Response / Action
+                                {{ __('messages.response_/_action') }}
                             </label>
 
-                            <textarea id="actionDetails" name="action_details" rows="3" placeholder="Enter response or action taken..."
+                            <textarea id="actionDetails" name="action_details" rows="3" placeholder="{{ __('messages.slow_connection') }}..."
                                 class="w-full rounded-lg border border-gray-300 px-4 py-3 dark:border-gray-700 dark:bg-gray-800 dark:text-white"></textarea>
 
                             <div id="actionChips">
-                                <button type="button" data-value="OK"
-                                    class="choice-chip rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-600 transition hover:border-brand-400 dark:border-gray-700 dark:text-gray-300">OK</button>
-                                <button type="button" data-value="Connection Restored"
-                                    class="choice-chip rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-600 transition hover:border-brand-400 dark:border-gray-700 dark:text-gray-300">Connection
-                                    Restored</button>
+                                <button type="button" data-value="{{ __('messages.ok') }}"
+                                    class="choice-chip rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-600 transition hover:border-brand-400 dark:border-gray-700 dark:text-gray-300">{{ __('messages.ok') }}</button>
+                                <button type="button" data-value="{{ __('messages.connection_restored') }}"
+                                    class="choice-chip rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-600 transition hover:border-brand-400 dark:border-gray-700 dark:text-gray-300">{{ __('messages.connection_restored') }}</button>
                             </div>
 
                             <div id="actionInputs"></div>
@@ -229,14 +227,14 @@
 
                     <div>
                         <h4 class="mb-4 text-sm font-semibold text-gray-800 dark:text-white">
-                            Additional Settings
+                            {{ __('messages.additional_settings') }}
                         </h4>
 
                         <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 
                             <div>
                                 <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                                    Ticket Priority
+                                    {{ __('messages.ticket_priority') }}
                                 </label>
 
                                 <div class="grid grid-cols-2 gap-3">
@@ -270,7 +268,7 @@
                                                         <path stroke-linecap="round" stroke-linejoin="round"
                                                             stroke-width="2" d="M5 13l4 4L19 7" />
                                                     </svg>
-                                                    Selected
+                                                    {{ __('messages.selected') }}
                                                 </div>
                                             </div>
                                         </label>
@@ -283,11 +281,11 @@
                             <div>
                                 <div class="mb-3 flex items-center justify-between">
                                     <label class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                                        Assigned Technicians
+                                        {{ __('messages.assigned_technicians') }}
                                     </label>
 
                                     <span class="text-xs text-gray-400">
-                                        {{ $technicians->count() }} available
+                                        {{ $technicians->count() }} {{ __('messages.available') }}
                                     </span>
                                 </div>
 
@@ -309,19 +307,19 @@
                                             </div>
 
                                             <span class="text-xs text-gray-400">
-                                                Select
+                                                {{ __('messages.select') }}
                                             </span>
                                         </label>
                                     @empty
                                         <p class="py-5 text-center text-sm text-gray-400">
-                                            No technicians available.
+                                            {{ __('messages.no_technicians_available') }}
                                         </p>
                                     @endforelse
 
                                 </div>
 
                                 <p class="mt-2 text-xs text-gray-400">
-                                    You can select multiple technicians.
+                                    {{ __('messages.you_can_select_multiple_technicians') }}
                                 </p>
 
                                 @error('technician_ids')
@@ -339,14 +337,14 @@
                                         class="h-4 w-4 rounded border-gray-300 text-brand-500 focus:ring-brand-500">
 
                                     <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                                        Set Report Time Manually
+                                        {{ __('messages.set_report_time_manually') }}
                                     </span>
                                 </label>
 
                                 <div id="reportTimeWrapper" class="{{ old('manual_time') ? '' : 'hidden' }} mt-3">
 
                                     <label class="mb-2 block text-sm text-gray-500 dark:text-gray-400">
-                                        Report Date & Time (WIB)
+                                        {{ __('messages.report_date_&_time_(wib)') }}
                                     </label>
 
                                     <input type="datetime-local" name="reported_at" value="{{ old('reported_at') }}"
@@ -363,7 +361,7 @@
                                         class="h-4 w-4 rounded border-gray-300 text-brand-500 focus:ring-brand-500">
 
                                     <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                                        Issue Started When Ticket Was Created
+                                        {{ __('messages.issue_started_when_ticket_was_created') }}
                                     </span>
                                 </label>
 
@@ -371,7 +369,7 @@
                                     class="{{ old('is_issue_start_now', '1') == '1' ? 'hidden' : '' }} mt-3">
 
                                     <label class="mb-2 block text-sm text-gray-500 dark:text-gray-400">
-                                        Issue Start Date & Time (WIB)
+                                        {{ __('messages.issue_start_date_&_time_(wib)') }}
                                     </label>
 
                                     <input type="datetime-local" id="incidentStartedAt" name="incident_started_at"
@@ -393,12 +391,12 @@
 
                     <a href="{{ route('tickets.index') }}"
                         class="rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-center text-sm font-medium text-gray-600 transition hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">
-                        Cancel
+                        {{ __('messages.cancel') }}
                     </a>
 
                     <button type="submit"
                         class="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600">
-                        ✓ Save Ticket
+                        ✓ {{ __('messages.save_ticket') }}
                     </button>
                 </div>
 

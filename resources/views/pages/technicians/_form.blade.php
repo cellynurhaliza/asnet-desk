@@ -4,11 +4,11 @@
 
     <div>
         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-            Technician Name <span class="text-error-500">*</span>
+            {{ __('messages.technician_name') }} <span class="text-error-500">*</span>
         </label>
 
         <input type="text" name="technician_name"
-            value="{{ old('technician_name', $technician->technician_name ?? '') }}" placeholder="Enter technician name"
+            value="{{ old('technician_name', $technician->technician_name ?? '') }}" placeholder="{{ __('messages.enter_technician_name') }}"
             required
             class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 outline-none transition focus:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
 
@@ -19,11 +19,11 @@
 
     <div>
         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-            Phone Number
+            {{ __('messages.phone_number') }}
         </label>
 
         <input type="text" name="phone_number" value="{{ old('phone_number', $technician->phone_number ?? '') }}"
-            placeholder="Enter phone number"
+            placeholder="{{ __('messages.enter_phone_number') }}"
             class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 outline-none transition focus:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
 
         @error('phone_number')
@@ -33,7 +33,7 @@
 
     <div>
         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-            Telegram Username
+            {{ __('messages.telegram_username') }}
         </label>
 
         <div class="flex items-center">
@@ -43,7 +43,7 @@
             </span>
 
             <input type="text" name="telegram_username"
-                value="{{ old('telegram_username', $technician->telegram_username ?? '') }}" placeholder="username"
+                value="{{ old('telegram_username', $technician->telegram_username ?? '') }}" placeholder="{{ __('messages.username') }}"
                 class="w-full rounded-r-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 outline-none transition focus:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
         </div>
 
@@ -54,20 +54,20 @@
 
     <div>
         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-            Telegram Role
+            {{ __('messages.telegram_role') }}
         </label>
 
         <select name="role_telegram"
             class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 outline-none transition focus:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
 
-            <option value="">-- Select Telegram Role --</option>
+            <option value="">-- {{ __('messages.select_telegram_role') }} --</option>
 
             <option value="Technician" @selected(old('role_telegram', $technician->role_telegram ?? '') == 'Technician')>
-                Technician
+                {{ __('messages.technician') }}
             </option>
 
             <option value="Administrator" @selected(old('role_telegram', $technician->role_telegram ?? '') == 'Administrator')>
-                Administrator
+                {{ __('messages.administrator') }}
             </option>
         </select>
 
@@ -89,11 +89,11 @@
 
                 <div>
                     <p class="text-sm font-medium text-gray-800 dark:text-white">
-                        Active Technician
+                        {{ __('messages.active_technician') }}
                     </p>
 
                     <p class="mt-1 text-xs text-gray-400">
-                        Enable this option if the technician is currently active.
+                        {{ __('messages.enable_this_option_if_the_technician_is_currently_active') }}
                     </p>
                 </div>
 
@@ -112,12 +112,12 @@
 
     <a href="{{ route('technicians.index') }}"
         class="rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">
-        Cancel
+        {{ __('messages.cancel') }}
     </a>
 
     <button type="submit" onclick="return validateBeforeConfirm(event)"
         class="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600">
-        {{ isset($technician) ? 'Update Technician' : 'Save Technician' }}
+        {{ isset($technician) ? __('messages.update_technician') : __('messages.save_technician') }}
     </button>
 
 </div>

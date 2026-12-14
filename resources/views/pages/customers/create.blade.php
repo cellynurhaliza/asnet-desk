@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Create Customer')
-@section('page-title', 'Customers')
+@section('title', __('messages.create_customer'))
+@section('page-title', __('messages.customers'))
 
 @section('content')
     <div class="mx-auto max-w-5xl">
@@ -9,10 +9,10 @@
 
             <div class="border-b border-gray-200 px-6 py-5 dark:border-gray-800">
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    Create Customer
+                    {{ __('messages.create_customer') }}
                 </h3>
                 <p class="mt-1 text-sm text-gray-400">
-                    Add a new customer to your system.
+                    {{ __('messages.add_a_new_customer_to_your_system') }}
                 </p>
             </div>
 
@@ -46,11 +46,11 @@
 
             <div class="text-center">
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    Create Customer?
+                    {{ __('messages.create_customer') }}?
                 </h3>
 
                 <p class="mt-2 text-sm leading-6 text-gray-500 dark:text-gray-400">
-                    Are you sure you want to save this customer information?
+                    {{ __('messages.are_you_sure_you_want_to_save_this_customer_information') }}
                 </p>
             </div>
 
@@ -58,13 +58,13 @@
                 <button type="button"
                     onclick="closeConfirmModal()"
                     class="rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
-                    Cancel
+                    {{ __('messages.cancel') }}
                 </button>
 
                 <button type="button"
                     onclick="confirmSubmit()"
                     class="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600">
-                    Yes, Save
+                    {{ __('messages.yes,_save') }}
                 </button>
             </div>
         </div>

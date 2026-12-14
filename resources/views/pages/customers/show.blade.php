@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Customer Details')
-@section('page-title', 'Customer Details')
+@section('title', __('messages.customer_details'))
+@section('page-title', __('messages.customer_details'))
 
 @section('content')
     <div class="space-y-5">
@@ -9,10 +9,10 @@
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    Customer Details
+                    {{ __('messages.customer_details') }}
                 </h3>
                 <p class="mt-1 text-sm text-gray-400">
-                    View customer information and network account details.
+                    {{ __('messages.view_customer_information_and_network_account_details') }}
                 </p>
             </div>
 
@@ -23,8 +23,7 @@
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m7 7-7-7 7-7" />
                     </svg>
-
-                    Back
+                    {{ __('messages.back') }}
                 </a>
 
                 <a href="{{ route('customers.edit', $customer->id) }}"
@@ -34,8 +33,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                             d="M16.862 4.487l2.651 2.651M8 16l3.5-.5L19.5 7.5a2.121 2.121 0 00-3-3L6.5 14.5 6 18l2-.5z" />
                     </svg>
-
-                    Edit Customer
+                    {{ __('messages.edit_customer') }}
                 </a>
             </div>
         </div>
@@ -87,7 +85,7 @@
                     </div>
 
                     <div class="sm:text-right">
-                        <p class="text-xs text-gray-400">Customer ID (CID)</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.customer_id') }} (CID)</p>
                         <p class="mt-1 text-sm font-semibold text-gray-700 dark:text-gray-300">
                             {{ $customer->cid ?: '-' }}
                         </p>
@@ -99,13 +97,13 @@
             <div class="border-b border-gray-200 p-6 dark:border-gray-800">
 
                 <h3 class="mb-5 text-sm font-semibold text-gray-800 dark:text-white">
-                    Customer Information
+                    {{ __('messages.customer_information') }}
                 </h3>
 
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
                     <div>
-                        <p class="text-xs text-gray-400">Customer Name</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.customer_name') }}</p>
                         <p class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-200">
                             {{ $customer->username ?: '-' }}
                         </p>
@@ -119,35 +117,35 @@
                     </div>
 
                     <div>
-                        <p class="text-xs text-gray-400">Email Address</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.email_address') }}</p>
                         <p class="mt-1 break-all text-sm font-medium text-gray-800 dark:text-gray-200">
                             {{ $customer->email ?: '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="text-xs text-gray-400">Phone Number</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.phone_number') }}</p>
                         <p class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-200">
                             {{ $customer->phone_number ?: '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="text-xs text-gray-400">Service Type</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.service_type') }}</p>
                         <p class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-200">
                             {{ $customer->service_type ?: '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="text-xs text-gray-400">Account Type</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.account_type') }}</p>
                         <p class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-200">
                             {{ $customer->account_type ?: '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="text-xs text-gray-400">Account Status</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.account_status') }}</p>
                         <p class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-200">
                             {{ $customer->status ?: '-' }}
                         </p>
@@ -155,7 +153,7 @@
 
                     <div>
                         <label class="mb-1 block text-sm font-medium text-gray-500">
-                            Password
+                            {{ __('messages.password') }}
                         </label>
 
                         <div class="flex items-center gap-2">
@@ -200,13 +198,13 @@
             <div class="border-b border-gray-200 p-6 dark:border-gray-800">
 
                 <h3 class="mb-5 text-sm font-semibold text-gray-800 dark:text-white">
-                    Network Information
+                    {{ __('messages.network_information') }}
                 </h3>
 
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
                     <div>
-                        <p class="text-xs text-gray-400">IP Address</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.ip_address') }}</p>
                         <p class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-200">
                             {{ $customer->ip_address ?: '-' }}
                         </p>
@@ -234,28 +232,28 @@
                     </div>
 
                     <div>
-                        <p class="text-xs text-gray-400">Access Method</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.access_method') }}</p>
                         <p class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-200">
                             {{ $customer->access_method ?: '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="text-xs text-gray-400">Connection Type</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.connection_type') }}</p>
                         <p class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-200">
                             {{ $customer->connection_type ?: '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="text-xs text-gray-400">POP Location</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.pop_location') }}</p>
                         <p class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-200">
                             {{ $customer->pop_location ?: '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="text-xs text-gray-400">User Location</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.user_location') }}</p>
                         <p class="mt-1 text-sm font-medium text-gray-800 dark:text-gray-200">
                             {{ $customer->user_location ?: '-' }}
                         </p>
@@ -274,20 +272,20 @@
             <div class="border-b border-gray-200 p-6 dark:border-gray-800">
 
                 <h3 class="mb-5 text-sm font-semibold text-gray-800 dark:text-white">
-                    Location Information
+                    {{ __('messages.location_information') }}
                 </h3>
 
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
 
                     <div>
-                        <p class="text-xs text-gray-400">Coordinates</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.coordinates') }}</p>
                         <p class="mt-1 break-all text-sm font-medium text-gray-800 dark:text-gray-200">
                             {{ $customer->coordinates ?: '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="text-xs text-gray-400">Address</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.address') }}</p>
                         <p class="mt-1 whitespace-pre-line text-sm font-medium text-gray-800 dark:text-gray-200">
                             {{ $customer->address ?: '-' }}
                         </p>
@@ -299,20 +297,20 @@
             <div class="bg-gray-50/70 p-6 dark:bg-gray-900/40">
 
                 <h3 class="mb-5 text-sm font-semibold text-gray-800 dark:text-white">
-                    System Information
+                    {{ __('messages.system_information') }}
                 </h3>
 
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
 
                     <div>
-                        <p class="text-xs text-gray-400">Created At</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.created_at') }}</p>
                         <p class="mt-1 text-sm font-medium text-gray-700 dark:text-gray-300">
                             {{ $customer->created_at?->format('d M Y, H:i') ?? '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="text-xs text-gray-400">Last Updated</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.last_updated') }}</p>
                         <p class="mt-1 text-sm font-medium text-gray-700 dark:text-gray-300">
                             {{ $customer->updated_at?->format('d M Y, H:i') ?? '-' }}
                         </p>

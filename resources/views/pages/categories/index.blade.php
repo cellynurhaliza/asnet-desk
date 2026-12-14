@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Categories')
-@section('page-title', 'Categories')
+@section('title', __('messages.categories'))
+@section('page-title', __('messages.categories'))
 
 @section('content')
     <div class="space-y-5">
@@ -9,17 +9,17 @@
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    Category Management
+                    {{ __('messages.category_management') }}
                 </h3>
                 <p class="mt-1 text-sm text-gray-400">
-                    Manage ticket categories.
+                    {{ __('messages.manage_ticket_categories') }}
                 </p>
             </div>
 
             <a href="{{ route('categories.create') }}"
                 class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600">
                 <span class="text-lg">+</span>
-                Add Category
+                {{ __('messages.add_category') }}
             </a>
         </div>
 
@@ -28,18 +28,18 @@
 
             <div class="border-b border-gray-200 p-5 dark:border-gray-800">
                 <form action="{{ route('categories.index') }}" method="GET" class="flex flex-col gap-3 sm:flex-row">
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Search category..."
+                    <input type="text" name="search" value="{{ request('search') }}" placeholder="{{ __('messages.search_category') }}..."
                         class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 outline-none transition focus:border-brand-500 sm:max-w-sm dark:border-gray-700 dark:bg-gray-900 dark:text-white">
 
                     <button type="submit"
                         class="rounded-lg bg-gray-100 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-200 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600">
-                        Search
+                        {{ __('messages.search') }}
                     </button>
 
                     @if (request('search'))
                         <a href="{{ route('categories.index') }}"
                             class="rounded-lg border border-gray-200 px-5 py-2.5 text-center text-sm font-medium text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
-                            Reset
+                            {{ __('messages.reset') }}
                         </a>
                     @endif
                 </form>
@@ -50,10 +50,10 @@
                     <thead class="bg-gray-50 dark:bg-gray-900">
                         <tr>
                             <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">No.</th>
-                            <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">Category Name</th>
-                            <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">Performance Order</th>
-                            <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">Status</th>
-                            <th class="px-5 py-4 text-center text-xs font-semibold uppercase text-gray-500">Actions</th>
+                            <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">{{ __('messages.category_name') }}</th>
+                            <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">{{ __('messages.performance_order') }}</th>
+                            <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">{{ __('messages.status') }}</th>
+                            <th class="px-5 py-4 text-center text-xs font-semibold uppercase text-gray-500">{{ __('messages.actions') }}</th>
                         </tr>
                     </thead>
 
@@ -77,12 +77,12 @@
                                     @if ($category->active_category)
                                         <span
                                             class="rounded-full bg-success-50 px-3 py-1 text-xs font-medium text-success-600 dark:bg-success-500/10 dark:text-success-400">
-                                            Active
+                                            {{ __('messages.active') }}
                                         </span>
                                     @else
                                         <span
                                             class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
-                                            Inactive
+                                            {{ __('messages.inactive') }}
                                         </span>
                                     @endif
                                 </td>
@@ -91,7 +91,7 @@
                                 <td class="px-6 py-4">
                                     <div class="flex items-center justify-center gap-3">
 
-                                        <a href="{{ route('categories.show', $category->id) }}" title="View Category"
+                                        <a href="{{ route('categories.show', $category->id) }}" title="{{ __('messages.category_details') }}"
                                             class="group flex h-9 w-9 items-center justify-center rounded-lg border border-purple-100 bg-purple-50 text-purple-600 transition duration-200 hover:border-purple-200 hover:bg-purple-600 hover:text-white dark:border-purple-500/20 dark:bg-purple-500/10 dark:text-purple-400 dark:hover:border-purple-500 dark:hover:bg-purple-500 dark:hover:text-white">
 
                                             <svg class="h-4 w-4 transition-transform duration-200 group-hover:scale-110"
@@ -117,7 +117,7 @@
                                             @csrf
                                             @method('DELETE')
 
-                                            <button type="button" onclick="openDeleteModal(this)" title="Delete Category"
+                                            <button type="button" onclick="openDeleteModal(this)" title="{{ __('messages.delete_category') }}"
                                                 class="group flex h-9 w-9 items-center justify-center rounded-lg border border-red-100 bg-red-50 text-red-500 transition duration-200 hover:border-red-200 hover:bg-red-500 hover:text-white dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400 dark:hover:border-red-500 dark:hover:bg-red-500 dark:hover:text-white">
                                                 <svg class="h-4 w-4 transition-transform duration-200 group-hover:scale-110"
                                                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -134,7 +134,7 @@
                         @empty
                             <tr>
                                 <td colspan="5" class="px-6 py-10 text-center text-sm text-gray-400">
-                                    No categories found.
+                                    {{ __('messages.no_categories_found') }}
                                 </td>
                             </tr>
                         @endforelse
@@ -166,25 +166,25 @@
 
             <div class="text-center">
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    Delete Category?
+                    {{ __('messages.delete_category') }}?
                 </h3>
 
                 <p class="mt-2 text-sm leading-6 text-gray-500 dark:text-gray-400">
-                    Are you sure you want to delete
+                    {{ __('messages.are_you_sure_you_want_to_delete') }}
                     <span id="deleteCategoryName" class="font-semibold text-gray-800 dark:text-white"></span>?
-                    This action cannot be undone.
+                    {{ __('messages.this_action_cannot_be_undone') }}
                 </p>
             </div>
 
             <div class="mt-6 flex justify-center gap-3">
                 <button type="button" onclick="closeDeleteModal()"
                     class="rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
-                    Cancel
+                    {{ __('messages.cancel') }}
                 </button>
 
                 <button type="button" onclick="confirmDelete()"
                     class="rounded-lg bg-error-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-error-600">
-                    Yes, Delete
+                    {{ __('messages.yes,_delete') }}
                 </button>
             </div>
         </div>

@@ -38,7 +38,7 @@ class CategoryController extends Controller
 
         return redirect()
             ->route('categories.index')
-            ->with('success', 'Category created successfully.');
+            ->with('success', __('messages.category_created_successfully'));
     }
 
     public function edit(Category $category)
@@ -64,7 +64,7 @@ class CategoryController extends Controller
 
         return redirect()
             ->route('categories.index')
-            ->with('success', 'Category updated successfully.');
+            ->with('success', __('messages.category_updated_successfully'));
     }
 
     public function destroy(Category $category)
@@ -73,7 +73,7 @@ class CategoryController extends Controller
 
         return redirect()
             ->route('categories.index')
-            ->with('success', 'Category deleted successfully.');
+            ->with('success', __('messages.category_deleted_successfully'));
     }
 
     public function show(Category $category)

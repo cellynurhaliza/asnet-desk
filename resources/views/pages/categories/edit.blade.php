@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Edit Category')
-@section('page-title', 'Categories')
+@section('title', __('messages.edit_category'))
+@section('page-title', __('messages.categories'))
 
 @section('content')
 
@@ -13,11 +13,11 @@
             <div class="flex items-center justify-between border-b border-gray-200 px-6 py-5 dark:border-gray-800">
                 <div>
                     <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                        Edit Category
+                        {{ __('messages.edit_category') }}
                     </h3>
 
                     <p class="mt-1 text-sm text-gray-400">
-                        Update category information.
+                        {{ __('messages.update_category_information') }}
                     </p>
                 </div>
 
@@ -35,11 +35,11 @@
 
                     <div>
                         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Category Name
+                            {{ __('messages.category_name') }}
                         </label>
 
                         <input type="text" name="category_name"
-                            value="{{ old('category_name', $category->category_name) }}" placeholder="Enter category name"
+                            value="{{ old('category_name', $category->category_name) }}" placeholder="{{ __('messages.enter_category_name') }}"
                             required
                             class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 outline-none transition focus:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
 
@@ -50,7 +50,7 @@
 
                     <div>
                         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Performance Order
+                            {{ __('messages.performance_order') }}
                         </label>
 
                         <input type="number" name="performance_order" min="0"
@@ -64,18 +64,18 @@
 
                     <div>
                         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Status
+                            {{ __('messages.status') }}
                         </label>
 
                         <select name="active_category" required
                             class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 outline-none focus:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
 
                             <option value="1" @selected(old('active_category', $category->active_category) == 1)>
-                                Active
+                                {{ __('messages.active') }}
                             </option>
 
                             <option value="0" @selected(old('active_category', $category->active_category) == 0)>
-                                Inactive
+                                {{ __('messages.inactive') }}
                             </option>
                         </select>
 
@@ -91,12 +91,12 @@
 
                     <a href="{{ route('categories.index') }}"
                         class="rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">
-                        Cancel
+                        {{ __('messages.cancel') }}
                     </a>
 
                     <button type="submit" onclick="return validateBeforeConfirm(event)"
                         class="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600">
-                        Update Category
+                        {{ __('messages.update_category') }}
                     </button>
 
                 </div>
@@ -121,25 +121,25 @@
 
             <div class="text-center">
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    {{ isset($category) ? 'Update Category?' : 'Save Category?' }}
+                    {{ isset($category) ? __('messages.update_category').'?' : __('messages.save_category').'?' }}
                 </h3>
 
                 <p class="mt-2 text-sm leading-6 text-gray-500 dark:text-gray-400">
                     {{ isset($category)
-                        ? 'Are you sure you want to update this category information?'
-                        : 'Are you sure you want to save this category information?' }}
+                        ? __('messages.are_you_sure_you_want_to_update_this_category_information').'?'
+                        : __('messages.are_you_sure_you_want_to_save_this_category_information').'?' }}
                 </p>
             </div>
 
             <div class="mt-6 flex justify-center gap-3">
                 <button type="button" onclick="closeConfirmModal()"
                     class="rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
-                    Cancel
+                    {{ __('messages.cancel') }}
                 </button>
 
                 <button type="button" onclick="confirmSubmit()"
                     class="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600">
-                    Yes, {{ isset($category) ? 'Update' : 'Save' }}
+                    {{ __('messages.yes,') }} {{ isset($category) ? __('messages.update') : __('messages.save') }}
                 </button>
             </div>
         </div>
