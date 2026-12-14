@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Create Category')
-@section('page-title', 'Categories')
+@section('title', __('messages.create_category'))
+@section('page-title', __('messages.categories'))
 
 @section('content')
     <div class="mx-auto max-w-4xl">
@@ -10,10 +10,10 @@
 
             <div class="border-b border-gray-200 px-6 py-5 dark:border-gray-800">
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    Create Category
+                    {{ __('messages.create_category') }}
                 </h3>
                 <p class="mt-1 text-sm text-gray-400">
-                    Add a new ticket category.
+                    {{ __('messages.add_a_new_ticket_category') }}
                 </p>
             </div>
 
@@ -41,25 +41,25 @@
 
             <div class="text-center">
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    {{ isset($category) ? 'Update Category?' : 'Save Category?' }}
+                    {{ isset($category) ? __('messages.update_category').'?' : __('messages.save_category').'?' }}
                 </h3>
 
                 <p class="mt-2 text-sm leading-6 text-gray-500 dark:text-gray-400">
                     {{ isset($category)
-                        ? 'Are you sure you want to update this category information?'
-                        : 'Are you sure you want to save this category information?' }}
+                        ? __('messages.are_you_sure_you_want_to_update_this_category_information').'?'
+                        : __('messages.are_you_sure_you_want_to_save_this_category_information').'?' }}
                 </p>
             </div>
 
             <div class="mt-6 flex justify-center gap-3">
                 <button type="button" onclick="closeConfirmModal()"
                     class="rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
-                    Cancel
+                    {{ __('messages.cancel') }}
                 </button>
 
                 <button type="button" onclick="confirmSubmit()"
                     class="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600">
-                    Yes, {{ isset($category) ? 'Update' : 'Save' }}
+                    {{ __('messages.yes,') }} {{ isset($category) ? __('messages.update') : __('messages.save') }}
                 </button>
             </div>
         </div>

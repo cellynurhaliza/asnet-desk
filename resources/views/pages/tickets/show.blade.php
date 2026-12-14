@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Ticket Details')
-@section('page-title', 'Ticket Details')
+@section('title', __('messages.ticket_details'))
+@section('page-title', __('messages.ticket_details'))
 
 @section('content')
     @php
@@ -44,17 +44,19 @@
 
                         <span class="inline-flex rounded-lg px-3 py-1.5 text-xs font-medium {{ $statusClass }}">
                             <span class="mr-2">●</span>
-                            {{ $statusLabel }}
+                            {{-- {{ $statusLabel }} --}}
+                            {{ __('messages.' . Str::slug($ticket->ticket_status, '_')) }}
                         </span>
 
                         <span class="inline-flex rounded-lg px-3 py-1.5 text-xs font-semibold {{ $priorityClass }}">
-                            {{ $ticket->priority ?? 'Medium' }} Priority
+                            {{-- {{ $ticket->priority ?? 'Medium' }} {{ __('messages.priority') }} --}}
+                            {{ __('messages.' . Str::slug($ticket->priority, '_')) }}
                         </span>
                     </div>
 
                     <a href="{{ route('tickets.index') }}"
                         class="rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-600 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
-                        Back
+                        {{ __('messages.back') }}
                     </a>
                 </div>
 
@@ -86,13 +88,13 @@
                             <p class="mt-1 text-sm text-gray-400">
                                 PIC: {{ $ticket->customer?->pic ?? '-' }}
                                 ·
-                                {{ $ticket->customer?->phone_number ?? 'Without a phone number' }}
+                                {{ $ticket->customer?->phone_number ?? __('messages.without_a_phone_number') }}
                             </p>
                         </div>
                     </div>
 
                     <div class="rounded-xl border border-gray-200 p-4 dark:border-gray-800">
-                        <p class="mb-3 text-xs font-medium text-gray-400">Complaint</p>
+                        <p class="mb-3 text-xs font-medium text-gray-400">{{ __('messages.complaint') }}</p>
                         <p class="whitespace-pre-line text-sm leading-6 text-gray-800 dark:text-gray-200">
                             {{ $ticket->complaint ?: '-' }}
                         </p>
@@ -100,21 +102,21 @@
 
                     <div
                         class="rounded-xl border border-blue-100 bg-blue-50/50 p-4 dark:border-blue-500/20 dark:bg-blue-500/5">
-                        <p class="mb-3 text-xs font-medium text-gray-400">Response / Action</p>
+                        <p class="mb-3 text-xs font-medium text-gray-400">{{ __('messages.response_/_action') }}</p>
                         <p class="whitespace-pre-line text-sm leading-6 text-gray-800 dark:text-gray-200">
-                            {{ $ticket->action ?: 'No action has been taken yet.' }}
+                            {{ $ticket->action ?: __('messages.no_action_has_been_taken_yet') }}
                         </p>
                     </div>
 
                     <div class="rounded-xl border border-gray-200 p-4 dark:border-gray-800">
                         <div class="mb-3 flex items-center justify-between">
                             <p class="text-xs font-medium text-gray-400">
-                                Assigned Technicians
+                                {{ __('messages.assigned_technicians') }}
                             </p>
 
                             <span
                                 class="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
-                                {{ $ticket->technicians->count() }} Assigned
+                                {{ $ticket->technicians->count() }} {{ __('messages.assigned') }}
                             </span>
                         </div>
 
@@ -133,7 +135,7 @@
                             </div>
                         @empty
                             <p class="text-sm text-gray-400">
-                                No technician assigned yet.
+                                {{ __('messages.no_technician_assigned_yet') }}
                             </p>
                         @endforelse
                     </div>
@@ -146,7 +148,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M13 16h-1v-4h-1m1-4h.01M12 21a9 9 0 110-18 9 9 0 010 18z" />
                                 </svg>
-                                Customer Information
+                                {{ __('messages.customer_information') }}
                             </span>
 
                             <svg class="h-4 w-4 transition group-open:rotate-180" fill="none" stroke="currentColor"
@@ -158,7 +160,7 @@
                         <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
                             <div>
-                                <p class="text-xs text-gray-400">Customer Name</p>
+                                <p class="text-xs text-gray-400">{{ __('messages.customer_name') }}</p>
                                 <p class="mt-1 text-sm font-medium text-gray-700 dark:text-gray-200">
                                     {{ $ticket->customer?->username ?? '-' }}
                                 </p>
@@ -172,35 +174,35 @@
                             </div>
 
                             <div>
-                                <p class="text-xs text-gray-400">Customer ID (CID)</p>
+                                <p class="text-xs text-gray-400">{{ __('messages.customer_id') }}</p>
                                 <p class="mt-1 text-sm font-medium text-gray-700 dark:text-gray-200">
                                     {{ $ticket->customer?->cid ?? '-' }}
                                 </p>
                             </div>
 
                             <div>
-                                <p class="text-xs text-gray-400">Email Address</p>
+                                <p class="text-xs text-gray-400">{{ __('messages.email_address') }}</p>
                                 <p class="mt-1 break-all text-sm text-gray-700 dark:text-gray-200">
                                     {{ $ticket->customer?->email ?? '-' }}
                                 </p>
                             </div>
 
                             <div>
-                                <p class="text-xs text-gray-400">Phone Number</p>
+                                <p class="text-xs text-gray-400">{{ __('messages.phone_number') }}</p>
                                 <p class="mt-1 text-sm text-gray-700 dark:text-gray-200">
                                     {{ $ticket->customer?->phone_number ?? '-' }}
                                 </p>
                             </div>
 
                             <div>
-                                <p class="text-xs text-gray-400">Service Type</p>
+                                <p class="text-xs text-gray-400">{{ __('messages.service_type') }}</p>
                                 <p class="mt-1 text-sm text-gray-700 dark:text-gray-200">
                                     {{ $ticket->customer?->service_type ?? '-' }}
                                 </p>
                             </div>
 
                             <div>
-                                <p class="text-xs text-gray-400">Account Type</p>
+                                <p class="text-xs text-gray-400">{{ __('messages.account_type') }}</p>
                                 <p class="mt-1 text-sm text-gray-700 dark:text-gray-200">
                                     {{ $ticket->customer?->account_type ?? '-' }}
                                 </p>
@@ -221,18 +223,18 @@
                         </svg>
 
                         <h3 class="font-semibold text-red-700 dark:text-red-400">
-                            Customer Reported Unresolved Issue
+                            {{ __('messages.customer_reported_unresolved_issue') }}
                         </h3>
                     </div>
 
                     <p class="mt-3 text-sm text-gray-700 dark:text-gray-300">
-                        Customer:
+                        {{ __('messages.customer') }}:
                         <strong>{{ $ticket->customer->username ?? '-' }}</strong>
                     </p>
 
                     <div class="mt-3 rounded-lg border border-red-200 bg-white p-4 dark:border-red-500/20 dark:bg-gray-900">
                         <p class="mb-2 text-xs font-semibold uppercase text-gray-500">
-                            Customer Feedback
+                            {{ __('messages.customer_feedback') }}
                         </p>
 
                         <p class="whitespace-pre-line text-sm text-gray-700 dark:text-gray-300">
@@ -240,8 +242,8 @@
                     </div>
 
                     <p class="mt-3 text-xs text-red-600 dark:text-red-400">
-                        Ticket status remains Awaiting Customer.
-                        Please review the issue and continue handling the ticket.
+                        {{ __('messages.ticket_status_remains_awaiting_customer') }}
+                        {{ __('messages.please_review_the_issue_and_continue_handling_the_ticket') }}
                     </p>
                 </div>
             @endif
@@ -251,7 +253,7 @@
 
                 <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4 dark:border-gray-800">
                     <h3 class="font-semibold text-gray-800 dark:text-white">
-                        Messages & Notes
+                        {{ __('messages.messages_&_notes') }}
                     </h3>
 
                     <span
@@ -274,7 +276,7 @@
                                 </p>
 
                                 <p class="text-xs text-gray-400">
-                                    {{ $note->created_at?->format('Y-m-d H:i:s') }}
+                                    {{ $note->created_at?->translatedFormat('Y-m-d H:i:s') }}
                                 </p>
                             </div>
 
@@ -283,7 +285,7 @@
                             </p>
                         </div>
                     @empty
-                        <p class="text-sm text-gray-400">There are no additional notes.</p>
+                        <p class="text-sm text-gray-400">{{ __('messages.there_are_no_additional_notes') }}</p>
                     @endforelse
 
                     <details class="group border-b border-gray-200 pb-4 dark:border-gray-800">
@@ -294,7 +296,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M8 10h8m-8 4h5m-8 5l-2 2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5z" />
                                 </svg>
-                                Add a Note
+                                {{ __('messages.add_a_note') }}
                             </span>
 
                             <svg class="h-4 w-4 transition group-open:rotate-180" fill="none" stroke="currentColor"
@@ -308,13 +310,13 @@
                             class="mt-4 space-y-3">
                             @csrf
 
-                            <textarea name="note" rows="3" required maxlength="2000" placeholder="Write a message or note..."
+                            <textarea name="note" rows="3" required maxlength="2000" placeholder="{{ __('messages.write_a_message_or_note') }}"
                                 class="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"></textarea>
 
                             <div class="flex justify-end">
                                 <button type="submit"
                                     class="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700">
-                                    Add Note
+                                    {{ __('messages.add_note') }}
                                 </button>
                             </div>
                         </form>
@@ -330,7 +332,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
-                                Change History
+                                {{ __('messages.change_history') }}
                                 <span
                                     class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                                     {{ $ticket->activities->where('activity_type', '!=', 'Note Added')->count() }}
@@ -350,8 +352,8 @@
                                     <div class="relative flex w-7 shrink-0 justify-center">
                                         <span
                                             class="relative z-10 mt-1 h-3 w-3 rounded-full ring-4
-                        {{ $activity->activity_type === 'Photo Uploaded'
-                            ? 'bg-green-500 ring-green-50 dark:ring-green-500/10'
+                        {{ $activity->hasPhotos()
+                            ? 'bg-blue-500 ring-green-50 dark:ring-green-500/10'
                             : 'bg-blue-500 ring-blue-50 dark:ring-blue-500/10' }}">
                                         </span>
 
@@ -379,14 +381,14 @@
                                         </p>
                                         
 
-                                        @if ($activity->activity_type === 'Photos Uploaded' && $activity->photos->isNotEmpty())
+                                        @if ($activity->hasPhotos())
                                             <div class="mt-3 flex flex-wrap gap-3">
                                                 @foreach ($activity->photos as $photo)
                                                     <button type="button"
                                                         onclick="openTicketPhoto(@js(asset('storage/' . $photo->photo_path)))"
                                                         class="group overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700">
                                                         <img src="{{ asset('storage/' . $photo->photo_path) }}"
-                                                            alt="Ticket Photo"
+                                                            alt="{{ __('messages.ticket_photo') }}"
                                                             class="h-24 w-24 object-cover transition duration-200 group-hover:scale-105">
                                                     </button>
                                                 @endforeach
@@ -394,7 +396,7 @@
                                         @endif
 
                                         <p class="mt-2 text-xs text-gray-400">
-                                            {{ $activity->created_at?->format('d M Y, H:i') }}
+                                            {{ $activity->created_at?->locale(app()->getLocale())->translatedFormat('d M Y, H:i') }}
                                         </p>
                                     </div>
                                 </div>
@@ -406,7 +408,7 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                             d="M12 8v4l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                     </svg>
-                                    <p class="mt-2 text-sm text-gray-400">No change history available.</p>
+                                    <p class="mt-2 text-sm text-gray-400">{{ __('messages.no_change_history_available') }}</p>
                                 </div>
                             @endforelse
                         </div>
@@ -427,7 +429,7 @@
                                 </svg>
                             </button>
 
-                            <img id="ticketPhotoPreview" src="" alt="Ticket Photo Preview"
+                            <img id="ticketPhotoPreview" src="" alt="{{ __('messages.ticket_photo_preview') }}"
                                 class="max-h-[85vh] max-w-full rounded-xl object-contain shadow-2xl">
                         </div>
                     </div>
@@ -440,7 +442,7 @@
             <div class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950">
 
                 <div class="border-b border-gray-200 px-5 py-4 dark:border-gray-800">
-                    <h3 class="font-semibold text-gray-800 dark:text-white">Handling</h3>
+                    <h3 class="font-semibold text-gray-800 dark:text-white">{{ __('messages.handling') }}</h3>
                 </div>
 
                 <form action="{{ route('tickets.updateHandling', $ticket->id) }}" method="POST"
@@ -450,7 +452,7 @@
 
                     <div>
                         <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Ticket Status
+                            {{ __('messages.ticket_status') }}
                         </label>
 
                         <select name="ticket_status" required
@@ -470,7 +472,7 @@
 
                             @foreach ($statuses as $status)
                                 <option value="{{ $status }}" @selected($ticket->ticket_status === $status)>
-                                    {{ $status }}
+                                    {{ __('messages.' . \Illuminate\Support\Str::slug($status, '_')) }}
                                 </option>
                             @endforeach
                         </select>
@@ -478,22 +480,22 @@
 
                     <div>
                         <label class="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300">
-                            Response / Action
-                            <span class="text-xs font-normal text-gray-400">Optional</span>
+                            {{ __('messages.response_/_action') }}
+                            <span class="text-xs font-normal text-gray-400">{{ __('messages.optional') }}</span>
                         </label>
 
-                        <textarea name="action" rows="4" placeholder="Enter a response or action..."
+                        <textarea name="action" rows="4" placeholder="{{ __('messages.enter_a_response_or_action') }}..."
                             class="w-full rounded-lg border border-gray-200 bg-white px-3 py-3 text-sm text-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200">{{ old('action', $ticket->action) }}</textarea>
 
                         <div class="mt-2 flex flex-wrap items-center gap-2">
-                            <button type="button" data-action="OK"
+                            <button type="button" data-action="{{ __('messages.ok') }}"
                                 class="quick-action rounded-lg border border-gray-200 px-3 py-1.5 text-xs text-blue-600 hover:bg-blue-50 dark:border-gray-700 dark:hover:bg-gray-800">
-                                OK
+                                {{ __('messages.ok') }}
                             </button>
 
-                            <button type="button" data-action="Back to normal"
+                            <button type="button" data-action="{{ __('messages.back_to_normal') }}"
                                 class="quick-action rounded-lg border border-gray-200 px-3 py-1.5 text-xs text-blue-600 hover:bg-blue-50 dark:border-gray-700 dark:hover:bg-gray-800">
-                                Back to Normal
+                                {{ __('messages.back_to_normal') }}
                             </button>
                         </div>
                     </div>
@@ -502,7 +504,7 @@
                         <div>
                             <label for="coordinates"
                                 class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                                Coordinates
+                                {{ __('messages.coordinates') }}
                             </label>
 
                             <input type="text" id="coordinates" name="coordinates"
@@ -510,11 +512,11 @@
                                     'coordinates',
                                     $ticket->latitude && $ticket->longitude ? $ticket->latitude . ', ' . $ticket->longitude : '',
                                 ) }}"
-                                placeholder="Example: 6.483694°S, 106.472572°E"
+                                placeholder="{{ __('messages.example') }}: 6.483694°S, 106.472572°E"
                                 class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-800 dark:text-white">
 
                             <p class="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
-                                Enter latitude and longitude separated by a comma.
+                                {{ __('messages.enter_latitude_and_longitude_separated_by_a_comma') }}
                             </p>
 
                             @error('coordinates')
@@ -524,7 +526,7 @@
 
                         @if ($ticket->latitude && $ticket->longitude)
                             <div class="mt-4">
-                                <p class="text-xs text-gray-400">Location Point</p>
+                                <p class="text-xs text-gray-400">{{ __('messages.location_point') }}</p>
 
                                 <p class="mt-1 text-sm text-gray-700 dark:text-gray-200">
                                     {{ $ticket->latitude }}, {{ $ticket->longitude }}
@@ -533,7 +535,7 @@
                                 <a href="https://www.google.com/maps?q={{ $ticket->latitude }},{{ $ticket->longitude }}"
                                     target="_blank" rel="noopener noreferrer"
                                     class="mt-2 inline-flex text-sm font-medium text-blue-600 hover:underline">
-                                    Open in Google Maps
+                                    {{ __('messages.open_in_google_maps') }}
                                 </a>
                             </div>
                         @endif
@@ -547,10 +549,10 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-7h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                 </svg>
-                                Ticket Photos
+                                {{ __('messages.ticket_photos') }}
                             </label>
 
-                            <span class="text-xs text-gray-400">Optional</span>
+                            <span class="text-xs text-gray-400">{{ __('messages.optional') }}</span>
                         </div>
 
                         <label for="ticketPhotos"
@@ -565,13 +567,13 @@
                             </div>
 
                             <p class="mt-3 text-sm font-medium text-gray-700 dark:text-gray-200">
-                                Click to upload photos
+                                {{ __('messages.click_to_upload_photos') }}
                             </p>
                             <p class="mt-1 text-xs text-gray-400">
-                                JPG, JPEG, PNG or WEBP
+                                {{ __('messages.jpg,_jpeg,_png_or_webp') }}
                             </p>
                             <p class="mt-1 text-xs text-gray-400">
-                                Maximum 10 photos, 5 MB each
+                                {{ __('messages.maximum_10_photos,_5_mb_each') }}
                             </p>
 
                             <input type="file" id="ticketPhotos" name="photos[]"
@@ -581,12 +583,12 @@
                         <div id="ticketPhotoPreviewList" class="mt-4 hidden">
                             <div class="mb-3 flex items-center justify-between">
                                 <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                                    Selected Photos
+                                    {{ __('messages.selected_photos') }}
                                 </p>
 
                                 <button type="button" id="clearTicketPhotos"
                                     class="text-xs font-medium text-red-600 hover:text-red-700">
-                                    Clear All
+                                    {{ __('messages.clear_all') }}
                                 </button>
                             </div>
 
@@ -615,7 +617,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M4 6h16M7 12h10m-7 6h4" />
                                 </svg>
-                                Additional Options
+                                {{ __('messages.additional_options') }}
                             </span>
 
                             <svg class="h-4 w-4 transition group-open:rotate-180" fill="none" stroke="currentColor"
@@ -627,7 +629,7 @@
 
                         <div>
                             <label class="mb-3 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                                Assigned Technicians
+                                {{ __('messages.assigned_technicians') }}
                             </label>
 
                             <div class="space-y-2">
@@ -651,12 +653,12 @@
                                         </div>
 
                                         <span class="text-xs text-gray-400">
-                                            Select
+                                            {{ __('messages.select') }}
                                         </span>
                                     </label>
                                 @empty
                                     <p class="text-sm text-gray-400">
-                                        No technicians available.
+                                        {{ __('messages.no_technicians_available') }}
                                     </p>
                                 @endforelse
                             </div>
@@ -670,7 +672,7 @@
                             @enderror
 
                             <p class="mt-2 text-xs text-gray-400">
-                                You can select multiple technicians.
+                                {{ __('messages.you_can_select_multiple_technicians') }}
                             </p>
                         </div>
                     </details>
@@ -680,7 +682,7 @@
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
                         </svg>
-                        Save Changes
+                        {{ __('messages.save_changes') }}
                     </button>
                 </form>
 
@@ -693,7 +695,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4h6v3m-9 0h12" />
                                 </svg>
-                                Delete Ticket
+                                {{ __('messages.delete_ticket') }}
                             </span>
 
                             <svg class="h-4 w-4 transition group-open:rotate-180" fill="none" stroke="currentColor"
@@ -705,7 +707,7 @@
 
                         <div class="mt-3 rounded-lg bg-red-50 p-3 dark:bg-red-500/10">
                             <p class="mb-3 text-xs leading-5 text-red-600 dark:text-red-400">
-                                Are you sure you want to delete this ticket? Its activity history will also be deleted.
+                                {{ __('messages.are_you_sure_you_want_to_delete_this_ticket?_Its_activity_history_will_also_be_deleted') }}
                             </p>
 
                             <form action="{{ route('tickets.destroy', $ticket->id) }}" method="POST">
@@ -714,7 +716,7 @@
 
                                 <button type="submit"
                                     class="w-full rounded-lg border border-red-200 bg-white px-3 py-2 text-sm font-semibold text-red-600 hover:bg-red-50 dark:border-red-500/30 dark:bg-transparent">
-                                    Yes, Delete Ticket
+                                    {{ __('messages.yes,_delete_ticket') }}
                                 </button>
                             </form>
                         </div>
@@ -727,45 +729,46 @@
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
 
                     <div>
-                        <p class="text-xs text-gray-400">Reported At (WIB)</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.reported_at') }} (WIB)</p>
                         <p class="mt-1 text-sm font-medium text-gray-700 dark:text-gray-200">
-                            {{ $ticket->reporting_time?->format('Y-m-d H:i:s') ?? '-' }}
+                            {{ $ticket->reporting_time?->translatedFormat('Y-m-d H:i:s') ?? '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="text-xs text-gray-400">Issue Started At (WIB)</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.issue_started_at') }} (WIB)</p>
                         <p class="mt-1 text-sm font-medium text-gray-700 dark:text-gray-200">
-                            {{ $ticket->incident_started_at?->format('Y-m-d H:i:s') ?? '-' }}
+                            {{ $ticket->incident_started_at?->translatedFormat('Y-m-d H:i:s') ?? '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="text-xs text-gray-400">Completed At (WIB)</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.completed_at') }} (WIB)</p>
                         <p class="mt-1 text-sm font-medium text-gray-700 dark:text-gray-200">
-                            {{ $ticket->resolved_at?->format('Y-m-d H:i:s') ?? 'Not completed' }}
+                            {{ $ticket->resolved_at?->translatedFormat('Y-m-d H:i:s') ?? __('messages.not_completed') }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="text-xs text-gray-400">Ticket Age</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.ticket_age') }}</p>
                         <p class="mt-1 text-sm font-medium text-gray-700 dark:text-gray-200">
                             {{ $ticket->created_at?->diffForHumans() ?? '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="text-xs text-gray-400">Created At (WIB)</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.created_at') }} (WIB)</p>
                         <p class="mt-1 text-sm font-medium text-gray-700 dark:text-gray-200">
-                            {{ $ticket->created_at?->format('Y-m-d H:i:s') ?? '-' }}
+                            {{ $ticket->created_at?->translatedFormat('Y-m-d H:i:s') ?? '-' }}
                         </p>
                     </div>
 
                     <div>
-                        <p class="text-xs text-gray-400">Ticket Priority</p>
+                        <p class="text-xs text-gray-400">{{ __('messages.ticket_priority') }}</p>
                         <p class="mt-1">
                             <span class="inline-flex rounded-lg px-3 py-1.5 text-xs font-semibold {{ $priorityClass }}">
-                                {{ $ticket->priority ?? 'Medium' }}
+                                {{-- {{ $ticket->priority ?? __('messages.medium') }} --}}
+                                {{ __('messages.' . Str::slug($ticket->priority, '_')) }}
                             </span>
                         </p>
                     </div>
@@ -781,7 +784,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M4 12l16-9-7 18-2-7-7-2z" />
                                 </svg>
-                                Telegram Activity
+                                {{ __('messages.telegram_activity') }}
                             </span>
 
                             <svg class="h-4 w-4 transition group-open:rotate-180" fill="none" stroke="currentColor"
@@ -792,7 +795,7 @@
                         </summary>
 
                         <p class="mt-3 text-xs leading-5 text-gray-400">
-                            Telegram activity integration has not been configured.
+                            {{ __('messages.telegram_activity_integration_has_not_been_configured') }}
                         </p>
                     </details>
                 </div>
@@ -987,7 +990,7 @@
             </svg>
         </button>
 
-        <img id="ticketPhotoPreview" src="" alt="Ticket Photo Preview" onclick="event.stopPropagation()"
+        <img id="ticketPhotoPreview" src="" alt="{{ __('messages.ticket_photo_preview') }}" onclick="event.stopPropagation()"
             class="max-h-[85vh] max-w-full rounded-lg object-contain shadow-2xl">
     </div>
 

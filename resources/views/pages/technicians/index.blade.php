@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Technicians')
-@section('page-title', 'Technicians')
+@section('title', __('messages.technicians'))
+@section('page-title', __('messages.technicians'))
 
 @section('content')
     <div class="space-y-5">
@@ -9,18 +9,18 @@
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    Technician Management
+                    {{ __('messages.technician_management') }}
                 </h3>
 
                 <p class="mt-1 text-sm text-gray-400">
-                    Manage your technician information.
+                    {{ __('messages.manage_your_technician_information') }}
                 </p>
             </div>
 
             <a href="{{ route('technicians.create') }}"
                 class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600">
                 <span class="text-lg">+</span>
-                Add Technician
+                {{ __('messages.add_technician') }}
             </a>
         </div>
 
@@ -31,18 +31,18 @@
                 <form action="{{ route('technicians.index') }}" method="GET" class="flex flex-col gap-3 sm:flex-row">
 
                     <input type="text" name="search" value="{{ request('search') }}"
-                        placeholder="Search technician name, phone or Telegram..."
+                        placeholder="{{ __('messages.search_technician_name,_phone_or_telegram') }}..."
                         class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 outline-none focus:border-brand-500 sm:max-w-md dark:border-gray-700 dark:bg-gray-900 dark:text-white">
 
                     <button type="submit"
                         class="rounded-lg bg-gray-100 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-200 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600">
-                        Search
+                        {{ __('messages.search') }}
                     </button>
 
                     @if (request('search'))
                         <a href="{{ route('technicians.index') }}"
                             class="rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
-                            Reset
+                            {{ __('messages.reset') }}
                         </a>
                     @endif
 
@@ -55,12 +55,12 @@
                     <thead class="bg-gray-50 dark:bg-gray-900">
                         <tr>
                             <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">No.</th>
-                            <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">Technician</th>
-                            <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">Phone Number</th>
+                            <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">{{ __('messages.technician') }}</th>
+                            <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">{{ __('messages.phone_number') }}</th>
                             <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">Telegram</th>
-                            <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">Telegram Role</th>
+                            <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">{{ __('messages.telegram_role') }}</th>
                             <th class="px-5 py-4 text-xs font-semibold uppercase text-gray-500">Status</th>
-                            <th class="px-5 py-4 text-center text-xs font-semibold uppercase text-gray-500">Actions</th>
+                            <th class="px-5 py-4 text-center text-xs font-semibold uppercase text-gray-500">{{ __('messages.actions') }}</th>
                         </tr>
                     </thead>
 
@@ -95,12 +95,12 @@
                                     @if ($technician->active_technician)
                                         <span
                                             class="rounded-full bg-success-50 px-3 py-1 text-xs font-medium text-success-600 dark:bg-success-500/10 dark:text-success-400">
-                                            Active
+                                            {{ __('messages.active') }}
                                         </span>
                                     @else
                                         <span
                                             class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
-                                            Inactive
+                                            {{ __('messages.inactive') }}
                                         </span>
                                     @endif
                                 </td>
@@ -108,7 +108,7 @@
                                 <td class="px-5 py-4">
                                     <div class="flex items-center justify-center gap-2">
 
-                                        <a href="{{ route('technicians.show', $technician->id) }}" title="View Technician"
+                                        <a href="{{ route('technicians.show', $technician->id) }}" title="{{ __('messages.technician_details') }}"
                                             class="group flex h-9 w-9 items-center justify-center rounded-lg border border-purple-100 bg-purple-50 text-purple-600 transition hover:bg-purple-600 hover:text-white dark:border-purple-500/20 dark:bg-purple-500/10 dark:text-purple-400">
 
                                             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -118,7 +118,7 @@
                                             </svg>
                                         </a>
 
-                                        <a href="{{ route('technicians.edit', $technician->id) }}" title="Edit Technician"
+                                        <a href="{{ route('technicians.edit', $technician->id) }}" title="{{ __('messages.edit_technician') }}"
                                             class="group flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-blue-600 transition duration-200 hover:border-blue-200 hover:bg-blue-600 hover:text-white dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400 dark:hover:border-blue-500 dark:hover:bg-blue-500 dark:hover:text-white">
 
                                             <svg class="h-4 w-4 transition-transform duration-200 group-hover:scale-110"
@@ -134,7 +134,7 @@
                                             @csrf
                                             @method('DELETE')
 
-                                            <button type="button" onclick="openDeleteModal(this)" title="Delete Technician"
+                                            <button type="button" onclick="openDeleteModal(this)" title="{{ __('messages.delete_technician') }}"
                                                 class="group flex h-9 w-9 items-center justify-center rounded-lg border border-red-100 bg-red-50 text-red-500 transition duration-200 hover:border-red-200 hover:bg-red-500 hover:text-white dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400 dark:hover:border-red-500 dark:hover:bg-red-500 dark:hover:text-white">
 
                                                 <svg class="h-4 w-4 transition-transform duration-200 group-hover:scale-110"
@@ -153,11 +153,11 @@
                             <tr>
                                 <td colspan="7" class="px-6 py-12 text-center">
                                     <p class="text-sm font-medium text-gray-500">
-                                        No technicians found.
+                                        {{ __('messages.no_technicians_found') }}
                                     </p>
 
                                     <p class="mt-1 text-xs text-gray-400">
-                                        Add a technician to get started.
+                                        {{ __('messages.add_a_technician_to_get_started') }}
                                     </p>
                                 </td>
                             </tr>
@@ -192,25 +192,25 @@
 
             <div class="text-center">
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    Delete Technician?
+                    {{ __('messages.delete_technician') }}?
                 </h3>
 
                 <p class="mt-2 text-sm leading-6 text-gray-500 dark:text-gray-400">
-                    Are you sure you want to delete
+                    {{ __('messages.are_you_sure_you_want_to_delete') }}
                     <span id="deleteTechnicianName" class="font-semibold text-gray-800 dark:text-white"></span>?
-                    This action cannot be undone.
+                    {{ __('messages.this_action_cannot_be_undone') }}
                 </p>
             </div>
 
             <div class="mt-6 flex justify-center gap-3">
                 <button type="button" onclick="closeDeleteModal()"
                     class="rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
-                    Cancel
+                    {{ __('messages.cancel') }}
                 </button>
 
                 <button type="button" onclick="confirmDelete()"
                     class="rounded-lg bg-error-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-error-600">
-                    Yes, Delete
+                    {{ __('messages.yes,_delete') }}
                 </button>
             </div>
         </div>

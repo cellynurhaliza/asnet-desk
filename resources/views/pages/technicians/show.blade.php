@@ -1,7 +1,7 @@
  @extends('layouts.app')
 
-@section('title', 'Technician Details')
-@section('page-title', 'Technician Details')
+@section('title', __('messages.technician_details'))
+@section('page-title', __('messages.technician_details'))
 
 @section('content')
     <div class="space-y-5">
@@ -9,10 +9,10 @@
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    Technician Details
+                    {{ __('messages.technician_details') }}
                 </h3>
                 <p class="mt-1 text-sm text-gray-400">
-                    View technician information and account details.
+                    {{ __('messages.view_technician_information_and_account_details') }}
                 </p>
             </div>
 
@@ -23,7 +23,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M19 12H5m7 7-7-7 7-7" />
                     </svg>
-                    Back
+                    {{ __('messages.back') }}
                 </a>
 
                 <a href="{{ route('technicians.edit', $technician->id) }}"
@@ -32,7 +32,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M16.862 4.487l2.651 2.651M8 16l3.5-.5L19.5 7.5a2.121 2.121 0 00-3-3L6.5 14.5 6 18l2-.5z" />
                     </svg>
-                    Edit Technician
+                    {{ __('messages.edit_technician') }}
                 </a>
             </div>
         </div>
@@ -52,7 +52,7 @@
                         </h2>
 
                         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                            Technician ID: #{{ $technician->id }}
+                            {{ __('messages.technician_id') }}: #{{ $technician->id }}
                         </p>
                     </div>
 
@@ -60,12 +60,12 @@
                         @if ($technician->active_technician)
                             <span class="inline-flex items-center gap-2 rounded-full bg-success-50 px-3 py-1.5 text-xs font-medium text-success-600 dark:bg-success-500/10 dark:text-success-400">
                                 <span class="h-2 w-2 rounded-full bg-success-500"></span>
-                                Active
+                                {{ __('messages.active') }}
                             </span>
                         @else
                             <span class="inline-flex items-center gap-2 rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                                 <span class="h-2 w-2 rounded-full bg-gray-400"></span>
-                                Inactive
+                                {{ __('messages.inactive') }}
                             </span>
                         @endif
                     </div>
@@ -77,10 +77,10 @@
 
                 <div class="mb-6">
                     <h3 class="text-base font-semibold text-gray-800 dark:text-white">
-                        Personal Information
+                        {{ __('messages.personal_information') }}
                     </h3>
                     <p class="mt-1 text-sm text-gray-400">
-                        Basic information about this technician.
+                        {{ __('messages.basic_information_about_this_technician') }}
                     </p>
                 </div>
 
@@ -88,7 +88,7 @@
 
                     <div>
                         <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                            Technician Name
+                            {{ __('messages.technician_name') }}
                         </p>
                         <p class="mt-2 text-sm font-medium text-gray-800 dark:text-white">
                             {{ $technician->technician_name }}
@@ -97,7 +97,7 @@
 
                     <div>
                         <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                            Phone Number
+                            {{ __('messages.phone_number') }}
                         </p>
                         <p class="mt-2 text-sm font-medium text-gray-800 dark:text-white">
                             {{ $technician->phone_number ?: '-' }}
@@ -110,10 +110,10 @@
 
                 <div class="mb-6">
                     <h3 class="text-base font-semibold text-gray-800 dark:text-white">
-                        Telegram Information
+                        {{ __('messages.telegram_Information') }}
                     </h3>
                     <p class="mt-1 text-sm text-gray-400">
-                        Telegram account and assigned role.
+                        {{ __('messages.telegram_account_and_assigned_role') }}
                     </p>
                 </div>
 
@@ -121,7 +121,7 @@
 
                     <div>
                         <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                            Telegram Username
+                            {{ __('messages.telegram_username') }}
                         </p>
                         <p class="mt-2 text-sm font-medium text-gray-800 dark:text-white">
                             {{ $technician->telegram_username
@@ -132,7 +132,7 @@
 
                     <div>
                         <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                            Telegram Role
+                            {{ __('messages.telegram_role') }}
                         </p>
                         <p class="mt-2 text-sm font-medium text-gray-800 dark:text-white">
                             {{ $technician->role_telegram ?: '-' }}
@@ -145,10 +145,10 @@
 
                 <div class="mb-6">
                     <h3 class="text-base font-semibold text-gray-800 dark:text-white">
-                        System Information
+                        {{ __('messages.system_information') }}
                     </h3>
                     <p class="mt-1 text-sm text-gray-400">
-                        Record creation and update information.
+                        {{ __('messages.record_creation_and_update_information') }}
                     </p>
                 </div>
 
@@ -156,7 +156,7 @@
 
                     <div>
                         <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                            Created At
+                            {{ __('messages.created_at') }}
                         </p>
                         <p class="mt-2 text-sm font-medium text-gray-800 dark:text-white">
                             {{ $technician->created_at
@@ -167,7 +167,7 @@
 
                     <div>
                         <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
-                            Last Updated
+                            {{ __('messages.last_updated') }}
                         </p>
                         <p class="mt-2 text-sm font-medium text-gray-800 dark:text-white">
                             {{ $technician->updated_at

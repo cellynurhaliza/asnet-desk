@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Create Technician')
-@section('page-title', 'Technicians')
+@section('title', __('messages.create_technician'))
+@section('page-title', __('messages.technicians'))
 
 @section('content')
     <div class="mx-auto max-w-4xl">
@@ -11,11 +11,11 @@
 
             <div class="border-b border-gray-200 px-6 py-5 dark:border-gray-800">
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    Create Technician
+                    {{ __('messages.create_technician') }}
                 </h3>
 
                 <p class="mt-1 text-sm text-gray-400">
-                    Add a new technician to your team.
+                    {{ __('messages.add_a_new_technician_to_your_team') }}
                 </p>
             </div>
 
@@ -43,25 +43,25 @@
 
             <div class="text-center">
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    {{ isset($technician) ? 'Update Technician?' : 'Save Technician?' }}
+                    {{ isset($technician) ? __('messages.update_technician').'?' : __('messages.save_technician').'?' }}
                 </h3>
 
                 <p class="mt-2 text-sm leading-6 text-gray-500 dark:text-gray-400">
                     {{ isset($technician)
-                        ? 'Are you sure you want to update this technician information?'
-                        : 'Are you sure you want to save this technician information?' }}
+                        ? __('messages.are_you_sure_you_want_to_update_this_technician_information').'?'
+                        : __('messages.are_you_sure_you_want_to_save_this_technician_information').'?' }}
                 </p>
             </div>
 
             <div class="mt-6 flex justify-center gap-3">
                 <button type="button" onclick="closeConfirmModal()"
                     class="rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
-                    Cancel
+                    {{ __('messages.cancel') }}
                 </button>
 
                 <button type="button" onclick="confirmSubmit()"
                     class="rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600">
-                    Yes, {{ isset($technician) ? 'Update' : 'Save' }}
+                    {{ __('messages.yes,') }} {{ isset($technician) ? __('messages.update') : __('messages.save') }}
                 </button>
             </div>
         </div>

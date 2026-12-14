@@ -8,6 +8,7 @@ use App\Http\Controllers\TechnicianController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CustomerPortalController;
 use App\Http\Controllers\Auth\LoginController;
+use Illuminate\Http\Request;
 
 Route::get('/', function () {
     if (auth('web')->check()) {
@@ -56,6 +57,15 @@ Route::middleware(['auth:web', 'admin'])->group(function () {
     Route::get('/categories/{category}', [CategoryController::class, 'show'])
         ->name('categories.show');
 
+    Route::post('/customers/import', [CustomerController::class, 'import'])
+        ->name('customers.import');
+
+    Route::get('/customers/export', [CustomerController::class, 'export'])
+        ->name('customers.export');
+
+    Route::get('/customers/template', [CustomerController::class, 'downloadTemplate'])
+        ->name('customers.template');
+
     Route::resource('customers', CustomerController::class)
         ->except(['show']);
 
@@ -99,3 +109,10 @@ Route::prefix('customer')
         Route::put('/profile/password', [CustomerPortalController::class, 'updatePassword'])
             ->name('profile.password');
     });
+Route::post('/language/{locale}', function (Request $request, $locale) {
+    abort_unless(in_array($locale, ['id', 'en']), 404);
+
+    session(['locale' => $locale]);
+
+    return redirect()->back();
+})->name('language.switch');

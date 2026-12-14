@@ -22,15 +22,11 @@ class LoginController extends Controller
             'login' => ['required', 'string'],
             'password' => ['required', 'string'],
         ], [
-            'login.required' => 'Name or username is required.',
-            'password.required' => 'Password is required.',
+            'login.required' => __('messages.name_or_username_is_required'),
+            'password.required' => __('messages.password_is_required'),
         ]);
 
         $remember = $request->boolean('remember');
-
-        // =====================================
-        // ADMIN LOGIN (Tetap menggunakan Hash)
-        // =====================================
 
         if (Auth::guard('web')->attempt([
             'name' => $validated['login'],
@@ -41,12 +37,8 @@ class LoginController extends Controller
             $request->session()->regenerate();
 
             return redirect()->intended(route('dashboard'))
-                ->with('success', 'Welcome back, Administrator!');
+                ->with('success', __('messages.welcome_back_administrator'));
         }
-
-        // =====================================
-        // CUSTOMER LOGIN (Menggunakan Crypt)
-        // =====================================
 
         $customer = Customer::where('username', $validated['login'])
             ->where('status', 'Active')
@@ -70,7 +62,7 @@ class LoginController extends Controller
                     $request->session()->regenerate();
 
                     return redirect()->route('customer.dashboard')
-                        ->with('success', 'Welcome back!');
+                        ->with('success', __('messages.welcome_back'));
                 }
             } catch (DecryptException $e) {
                 // Password bukan format Crypt atau gagal didekripsi.
@@ -80,7 +72,7 @@ class LoginController extends Controller
 
         return back()
             ->withErrors([
-                'login' => 'Invalid credentials or your account is not active.',
+                'login' => __('messages.invalid_credentials_or_your_account_is_not_active'),
             ])
             ->onlyInput('login');
     }
@@ -99,6 +91,6 @@ class LoginController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login')
-            ->with('success', 'You have been logged out successfully.');
+            ->with('success', __('messages.you_have_been_logged_out_successfully'));
     }
 }

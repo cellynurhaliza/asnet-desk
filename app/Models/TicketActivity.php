@@ -22,4 +22,9 @@ class TicketActivity extends Model
     {
         return $this->hasMany(TicketPhoto::class, 'activity_id');
     }
+
+    public function hasPhotos(): bool
+    {
+        return $this->photos->isNotEmpty();
+    }
 }

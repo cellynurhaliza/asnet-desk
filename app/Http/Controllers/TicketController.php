@@ -18,6 +18,7 @@ use App\Models\TicketPhoto;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Str;
 
 class TicketController extends Controller
 {
@@ -99,25 +100,25 @@ class TicketController extends Controller
 
         $priorities = [
             'Urgent' => [
-                'description' => 'Critical issue',
+                'description' => __('messages.critical_issue'),
                 'color' => 'border-red-300 bg-red-50 text-red-600',
                 'dark' => 'dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-400',
                 'dot' => 'bg-red-500',
             ],
             'High' => [
-                'description' => 'High impact',
+                'description' => __('messages.high_impact'),
                 'color' => 'border-orange-300 bg-orange-50 text-orange-600',
                 'dark' => 'dark:border-orange-500/30 dark:bg-orange-500/10 dark:text-orange-400',
                 'dot' => 'bg-orange-500',
             ],
             'Medium' => [
-                'description' => 'Normal issue',
+                'description' => __('messages.normal_issue'),
                 'color' => 'border-blue-300 bg-blue-50 text-blue-600',
                 'dark' => 'dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-400',
                 'dot' => 'bg-blue-500',
             ],
             'Low' => [
-                'description' => 'Minor issue',
+                'description' => __('messages.minor_issue'),
                 'color' => 'border-gray-300 bg-gray-50 text-gray-600',
                 'dark' => 'dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300',
                 'dot' => 'bg-gray-400',
@@ -263,12 +264,12 @@ class TicketController extends Controller
 
             $ticket->technicians()->sync($technicianIds);
 
-            $actor = Auth::user()?->name ?? 'Administrator';
+            $actor = Auth::user()?->name ?? __('messages.administrator');
 
             TicketActivity::create([
                 'ticket_id' => $ticket->id,
                 'activity_type' => 'Created',
-                'description' => 'Ticket was created.',
+                'description' => __('messages.ticket_was_created'),
                 'performed_by' => $actor,
             ]);
             if (!empty($technicianIds)) {
@@ -280,8 +281,9 @@ class TicketController extends Controller
                 TicketActivity::create([
                     'ticket_id' => $ticket->id,
                     'activity_type' => 'Assignment',
-                    'description' => 'Ticket assigned to: ' .
-                        implode(', ', $technicianNames) . '.',
+                    'description' => __('messages.ticket_assigned_to', [
+                        'technicians' => implode(', ', $technicianNames),
+                    ]),
                     'performed_by' => $actor,
                 ]);
             }
@@ -292,12 +294,12 @@ class TicketController extends Controller
         if ($request->input('save_and_new')) {
             return redirect()
                 ->route('tickets.create')
-                ->with('success', 'Ticket created successfully.');
+                ->with('success', __('messages.ticket_created_successfully'));
         }
 
         return redirect()
             ->route('tickets.show', $ticket->id)
-            ->with('success', 'Ticket created successfully.');
+            ->with('success', __('messages.ticket_created_successfully'));
     }
 
     public function show(Ticket $ticket)
@@ -358,7 +360,7 @@ class TicketController extends Controller
             'coordinates' => ['nullable', 'string', 'max:45'],
         ]);
 
-        $performedBy = Auth::user()?->name ?? 'Administrator';
+        $performedBy = Auth::user()?->name ?? __('messages.administrator');
 
         $uploadedPaths = [];
 
@@ -390,8 +392,10 @@ class TicketController extends Controller
                 if (count($photos) > 0) {
                     $activity = TicketActivity::create([
                         'ticket_id' => $ticket->id,
-                        'activity_type' => 'Photos Uploaded',
-                        'description' => count($photos) . ' photos uploaded',
+                        'activity_type' => __('messages.photos_uploaded'),
+                        'description' => __('messages.photos_uploaded', [
+                            'count' => count($photos),
+                        ]),
                         'performed_by' => $performedBy,
                     ]);
 
@@ -426,7 +430,7 @@ class TicketController extends Controller
 
                     if (count($coordinates) !== 2) {
                         throw ValidationException::withMessages([
-                            'coordinates' => 'Please enter latitude and longitude separated by a comma.',
+                            'coordinates' => __('messages.please_enter_latitude_and_longitude_separated_by_a_comma'),
                         ]);
                     }
 
@@ -477,8 +481,12 @@ class TicketController extends Controller
                 if ($oldStatus !== $newStatus) {
                     TicketActivity::create([
                         'ticket_id' => $ticket->id,
-                        'activity_type' => 'Status Updated',
-                        'description' => "Status changed from {$oldStatus} to {$newStatus}.",
+                        'activity_type' => __('messages.status_updated'),
+                        // 'description' => "Status changed from {$oldStatus} to {$newStatus}.",
+                        'description' => __('messages.status_changed_from_to', [
+                            'old' => "'".__('messages.' . Str::slug($oldStatus, '_'))."'",
+                            'new' => "'".__('messages.' . Str::slug($newStatus, '_'))."'",
+                        ]),
                         'performed_by' => $performedBy,
                     ]);
                 }
@@ -488,10 +496,10 @@ class TicketController extends Controller
                 if ($oldAction !== $newAction) {
                     TicketActivity::create([
                         'ticket_id' => $ticket->id,
-                        'activity_type' => 'Action Updated',
-                        'description' => "Response / Action updated:\n"
-                            . "Previous: " . ($oldAction ?: '-') . "\n"
-                            . "Updated: " . ($newAction ?: '-'),
+                        'activity_type' => __('messages.action_updated'),
+                        'description' =>
+                        __('messages.previous') . ": " . ($oldAction ?: '-') . "\n"
+                            . __('messages.updated') . ": " . ($newAction ?: '-'),
                         'performed_by' => $performedBy,
                     ]);
                 }
@@ -501,8 +509,12 @@ class TicketController extends Controller
                 if ($oldPriority !== $newPriority) {
                     TicketActivity::create([
                         'ticket_id' => $ticket->id,
-                        'activity_type' => 'Priority Updated',
-                        'description' => "Priority changed from {$oldPriority} to {$newPriority}.",
+                        'activity_type' => __('messages.priority_updated'),
+                        // 'description' => "Priority changed from {$oldPriority} to {$newPriority}.",
+                        'description' => __('messages.priority_changed_from_to', [
+                            'old' => $oldPriority,
+                            'new' => $newPriority,
+                        ]),
                         'performed_by' => $performedBy,
                     ]);
                 }
@@ -514,13 +526,13 @@ class TicketController extends Controller
                         ->toArray();
 
                     $description = empty($technicianNames)
-                        ? 'All technicians have been unassigned.'
-                        : 'Technician assignment updated: '
+                        ? __('messages.all_technicians_have_been_unassigned')
+                        : __('messages.technician_assignment_updated') . ': '
                         . implode(', ', $technicianNames) . '.';
 
                     TicketActivity::create([
                         'ticket_id' => $ticket->id,
-                        'activity_type' => 'Technician Updated',
+                        'activity_type' => __('messages.technician_updated'),
                         'description' => $description,
                         'performed_by' => $performedBy,
                     ]);
@@ -536,7 +548,7 @@ class TicketController extends Controller
 
         return redirect()
             ->route('tickets.show', $ticket->id)
-            ->with('success', 'Ticket handling updated successfully.');
+            ->with('success', __('messages.ticket_handling_updated_successfully'));
     }
 
     public function addNote(Request $request, Ticket $ticket)
@@ -549,12 +561,12 @@ class TicketController extends Controller
             'ticket_id' => $ticket->id,
             'activity_type' => 'Note Added',
             'description' => $validated['note'],
-            'performed_by' => Auth::user()?->name ?? 'Administrator',
+            'performed_by' => Auth::user()?->name ?? __('messages.administrator'),
         ]);
 
         return redirect()
             ->route('tickets.show', $ticket->id)
-            ->with('success', 'Note added successfully.');
+            ->with('success', __('messages.note_added_successfully'));
     }
 
     public function destroy(Ticket $ticket)
@@ -566,7 +578,7 @@ class TicketController extends Controller
 
         return redirect()
             ->route('tickets.index')
-            ->with('success', 'Ticket deleted successfully.');
+            ->with('success', __('messages.ticket_deleted_successfully'));
     }
 
     private function canChangeStatus(string $current, string $next): bool

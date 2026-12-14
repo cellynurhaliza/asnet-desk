@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Customer Dashboard')
-@section('page-title', 'Dashboard')
+@section('title', __('messages.customer_dashboard'))
+@section('page-title', __('messages.dashboard'))
 
 @section('content')
 
@@ -36,15 +36,15 @@
                 <div class="max-w-xl">
                     <div class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">
                         <span class="h-2 w-2 rounded-full bg-green-300"></span>
-                        Customer Portal
+                        {{ __('messages.customer_portal') }}
                     </div>
 
                     <h3 class="mt-4 text-2xl font-bold text-white sm:text-3xl">
-                        Welcome, {{ $customer->username }}!
+                        {{ __('messages.welcome,') }} {{ $customer->username }}!
                     </h3>
 
                     <p class="mt-2 max-w-lg text-sm leading-relaxed text-white/80">
-                        Manage your support requests, monitor ticket progress and stay updated with your service issues.
+                        {{ __('messages.manage_your_support_requests,_monitor_ticket_progress_and_stay_updated_with_your_service_issues') }}
                     </p>
                 </div>
 
@@ -54,7 +54,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M12 5v14m-7-7h14" />
                     </svg>
-                    Create New Ticket
+                    {{ __('messages.create_new_ticket') }}
                 </a>
             </div>
         </div>
@@ -98,10 +98,10 @@
 
                         <div>
                             <h3 class="text-sm font-semibold text-gray-800 dark:text-white">
-                                Recent Tickets
+                                {{ __('messages.recent_tickets') }}
                             </h3>
                             <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-                                Your latest support requests
+                                {{ __('messages.your_latest_support_requests') }}
                             </p>
                         </div>
                     </div>
@@ -109,7 +109,7 @@
 
                 <a href="{{ route('customer.tickets.index') }}"
                     class="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 transition hover:text-brand-700 dark:text-brand-400">
-                    View All Tickets
+                    {{ __('messages.view_all_tickets') }}
                     <svg class="h-4 w-4 transition-transform hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                             d="M5 12h14m-6-6 6 6-6 6" />
@@ -123,31 +123,31 @@
                     <thead class="bg-gray-50/80 dark:bg-gray-800/40">
                         <tr>
                             <th class="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                                Ticket
+                                {{ __('messages.ticket') }}
                             </th>
 
                             <th class="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                                Category
+                                {{ __('messages.category') }}
                             </th>
 
                             <th class="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                                Technicians
+                                {{ __('messages.technicians') }}
                             </th>
 
                             <th class="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                                Date
+                                {{ __('messages.date') }}
                             </th>
 
                             <th class="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                                Priority
+                                {{ __('messages.priority') }}
                             </th>
 
                             <th class="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                                Status
+                                {{ __('messages.status') }}
                             </th>
 
                             <th class="px-5 py-3.5 text-center text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                                Action
+                                {{ __('messages.action') }}
                             </th>
                         </tr>
                     </thead>
@@ -196,7 +196,7 @@
                                             </span>
                                         @empty
                                             <span class="text-xs italic text-gray-400">
-                                                Not Assigned
+                                                {{ __('messages.not_assigned') }}
                                             </span>
                                         @endforelse
                                     </div>
@@ -208,7 +208,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                                 d="M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z" />
                                         </svg>
-                                        {{ $ticket->reporting_time?->format('d M Y') ?? '-' }}
+                                        {{ $ticket->reporting_time?->translatedFormat('d M Y') ?? '-' }}
                                     </div>
                                 </td>
 
@@ -224,24 +224,24 @@
                                             {{ $priority === 'Medium' ? 'bg-amber-500' : '' }}
                                             {{ $priority === 'Low' ? 'bg-emerald-500' : '' }}">
                                         </span>
-                                        {{ $priority }}
+                                        {{ __('messages.' . strtolower($priority)) }}
                                     </span>
                                 </td>
 
                                 <td class="px-5 py-4">
                                     @php
-                                        $status = $ticket->ticket_status ?? 'Unknown';
+                                        $status = $ticket->ticket_status ?? __('messages.unknown');
                                         $statusClass = $statusColors[$status] ?? 'bg-gray-100 text-gray-600 ring-gray-500/10 dark:bg-gray-800 dark:text-gray-400';
                                     @endphp
 
                                     <span class="inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset {{ $statusClass }}">
-                                        {{ $status }}
+                                        {{ __('messages.' . \Illuminate\Support\Str::slug($status, '_')) }}
                                     </span>
                                 </td>
 
                                 <td class="px-5 py-4 text-center">
                                     <a href="{{ route('customer.tickets.show', $ticket->id) }}"
-                                        title="View Ticket"
+                                        title="{{ __('messages.view_ticket') }}"
                                         class="group mx-auto flex h-9 w-9 items-center justify-center rounded-lg border border-purple-100 bg-purple-50 text-purple-600 transition hover:border-purple-200 hover:bg-purple-600 hover:text-white dark:border-purple-500/20 dark:bg-purple-500/10 dark:text-purple-400 dark:hover:bg-purple-500 dark:hover:text-white">
                                         <svg class="h-4 w-4 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
@@ -264,11 +264,11 @@
                                     </div>
 
                                     <h4 class="mt-4 text-sm font-semibold text-gray-800 dark:text-white">
-                                        No Tickets Yet
+                                        {{ __('messages.no_tickets_yet') }}
                                     </h4>
 
                                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                                        You haven't submitted any support tickets.
+                                        {{ __('messages.you_havent_submitted_any_support_tickets') }}
                                     </p>
 
                                     <a href="{{ route('customer.tickets.create') }}"
@@ -277,7 +277,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M12 5v14m-7-7h14" />
                                         </svg>
-                                        Create Your First Ticket
+                                        {{ __('messages.create_your_first_ticket') }}
                                     </a>
                                 </td>
                             </tr>
@@ -290,19 +290,19 @@
             @if ($recentTickets->hasPages())
                 <div class="flex flex-col gap-3 border-t border-gray-200 px-5 py-4 dark:border-gray-800 sm:flex-row sm:items-center sm:justify-between">
                     <p class="text-xs text-gray-500 dark:text-gray-400">
-                        Showing
+                        {{ __('messages.showing') }}
                         <span class="font-semibold text-gray-700 dark:text-gray-200">
                             {{ $recentTickets->firstItem() ?? 0 }}
                         </span>
-                        to
+                        {{ __('messages.to') }}
                         <span class="font-semibold text-gray-700 dark:text-gray-200">
                             {{ $recentTickets->lastItem() ?? 0 }}
                         </span>
-                        of
+                        {{ __('messages.of') }}
                         <span class="font-semibold text-gray-700 dark:text-gray-200">
                             {{ $recentTickets->total() }}
                         </span>
-                        tickets
+                        {{ __('messages.tickets') }}
                     </p>
 
                     <div>

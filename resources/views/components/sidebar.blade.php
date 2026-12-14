@@ -4,6 +4,7 @@
 
     $isAdmin = Auth::guard('web')->check();
     $isCustomer = Auth::guard('customer')->check();
+
     $activeStatuses = ['New', 'In Progress', 'Technician En Route', 'In Repair', 'Awaiting Customer'];
 
     if ($isAdmin) {
@@ -19,32 +20,32 @@
     if ($isAdmin) {
         $menus = [
             [
-                'title' => 'Dashboard',
+                'title' => __('messages.dashboard'),
                 'url' => route('dashboard'),
                 'active' => request()->routeIs('dashboard'),
                 'icon' => 'dashboard',
             ],
             [
-                'title' => 'All Tickets',
+                'title' => __('messages.all_tickets'),
                 'url' => route('tickets.index'),
                 'active' => request()->routeIs('tickets.*'),
                 'icon' => 'tickets',
                 'count' => $ticketCount,
             ],
             [
-                'title' => 'Customer',
+                'title' => __('messages.customer'),
                 'url' => route('customers.index'),
                 'active' => request()->routeIs('customers.*'),
                 'icon' => 'customer',
             ],
             [
-                'title' => 'Category',
+                'title' => __('messages.category'),
                 'url' => route('categories.index'),
                 'active' => request()->routeIs('categories.*'),
                 'icon' => 'category',
             ],
             [
-                'title' => 'Technician',
+                'title' => __('messages.technician'),
                 'url' => route('technicians.index'),
                 'active' => request()->routeIs('technicians.*'),
                 'icon' => 'technician',
@@ -53,20 +54,20 @@
     } else {
         $menus = [
             [
-                'title' => 'Dashboard',
+                'title' => __('messages.dashboard'),
                 'url' => route('customer.dashboard'),
                 'active' => request()->routeIs('customer.dashboard'),
                 'icon' => 'dashboard',
             ],
             [
-                'title' => 'All Tickets',
+                'title' => __('messages.all_tickets'),
                 'url' => route('customer.tickets.index'),
                 'active' => request()->routeIs('customer.tickets.*'),
                 'icon' => 'tickets',
                 'count' => $ticketCount,
             ],
             [
-                'title' => 'My Profile',
+                'title' => __('messages.my_profile'),
                 'url' => route('customer.profile'),
                 'active' => request()->routeIs('customer.profile'),
                 'icon' => 'customer',
@@ -78,27 +79,23 @@
 <aside id="sidebar"
     class="fixed left-0 top-0 z-[999] flex h-screen w-[260px] -translate-x-full flex-col border-r border-gray-200 bg-white transition-transform duration-300 dark:border-gray-800 dark:bg-gray-950 lg:translate-x-0">
     <div class="flex items-center gap-3 px-6 py-6">
-        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500 text-white">
-            <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 13v-2a9 9 0 0118 0v2" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                    d="M3 13h3v6H5a2 2 0 01-2-2v-4zM21 13h-3v6h1a2 2 0 002-2v-4z" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M18 19a6 6 0 01-6 3" />
-            </svg>
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center">
+            <img src="{{ asset('favicon.png') }}" alt="ASNET Desk Logo" class="h-11 w-11 object-contain">
         </div>
-        <div>
+
+        <div class="min-w-0">
             <h1 class="text-xl font-bold text-gray-800 dark:text-white">
-                AsnetDesk
+                ASNET Desk
             </h1>
             <p class="text-xs text-gray-400 dark:text-gray-500">
-                Support Management System
+                {{ __('messages.support_management_system') }}
             </p>
         </div>
     </div>
     <div class="mx-6 border-t border-gray-100 dark:border-gray-800"></div>
     <div class="flex-1 overflow-y-auto px-4 py-6">
         <p class="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
-            {{ $isAdmin ? 'Administration' : 'Customer Portal' }}
+            {{ $isAdmin ? __('messages.administration') : __('messages.customer_portal') }}
         </p>
         <nav class="space-y-1">
 
@@ -152,7 +149,7 @@
     </div>
     <div class="border-t border-gray-100 p-5 dark:border-gray-800">
         <p class="text-xs text-gray-400 dark:text-gray-500">
-            ASNET Support System
+            {{ __('messages.asnet_support_system') }}
         </p>
     </div>
 </aside>

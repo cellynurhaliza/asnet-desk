@@ -1,45 +1,85 @@
 @extends('layouts.app')
 
-@section('title', 'Customers')
-@section('page-title', 'Customers')
+@section('title', __('messages.customers'))
+@section('page-title', __('messages.customers'))
 
 @section('content')
     <div class="space-y-5">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    Customer Management
+                    {{ __('messages.customer_management') }}
                 </h3>
                 <p class="mt-1 text-sm text-gray-400">
-                    Manage all registered customers.
+                    {{ __('messages.manage_all_registered_customers') }}
                 </p>
             </div>
             <a href="{{ route('customers.create') }}"
                 class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600">
                 <span class="text-lg">+</span>
-                Add Customer
+                {{ __('messages.add_customer') }}
             </a>
         </div>
         <div
             class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-theme-sm dark:border-gray-800 dark:bg-gray-950">
-            <div class="border-b border-gray-200 p-5 dark:border-gray-800">
-                <form action="{{ route('customers.index') }}" method="GET" class="flex flex-col gap-3 sm:flex-row">
-                    <input type="text" name="search" value="{{ request('search') }}"
-                        placeholder="Search customer name, PIC, CID, email or phone..."
-                        class="w-full rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 outline-none focus:border-brand-500 sm:max-w-md dark:border-gray-700 dark:bg-gray-900 dark:text-white">
-                    <button type="submit"
-                        class="rounded-lg bg-gray-100 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-200 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600">
-                        Search
-                    </button>
 
-                    @if (request('search'))
-                        <a href="{{ route('customers.index') }}"
-                            class="rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
-                            Reset
+            <div class="border-b border-gray-200 p-4 dark:border-gray-800">
+                <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+
+                    <form action="{{ route('customers.index') }}" method="GET" class="flex w-full gap-2 lg:max-w-xl">
+
+                        <input type="text" name="search" value="{{ request('search') }}"
+                            placeholder="{{ __('messages.search_customer_name,_pic,_cid,_email_or_phone') }}..."
+                            class="min-w-0 flex-1 rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-700 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
+
+                        <button type="submit"
+                            class="rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-600">
+                            {{ __('messages.search') }}
+                        </button>
+
+                        @if (request('search'))
+                            <a href="{{ route('customers.index') }}"
+                                class="rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
+                                {{ __('messages.reset') }}
+                            </a>
+                        @endif
+                    </form>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <form action="{{ route('customers.import') }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+                            <input type="file" name="file" id="importCustomer" accept=".xlsx,.xls" class="hidden"
+                                required onchange="this.form.submit()">
+
+                            <label for="importCustomer"
+                                class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                        d="M12 16V4m0 0L8 8m4-4 4 4M4 16v4h16v-4" />
+                                </svg>
+                                Import
+                            </label>
+                        </form>
+
+                        <a href="{{ route('customers.export') }}"
+                            class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                    d="M12 4v12m0 0 4-4m-4 4-4-4M4 20h16" />
+                            </svg>
+                            Export
                         </a>
-                    @endif
 
-                </form>
+                        <a href="{{ route('customers.template') }}"
+                            class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                    d="M12 16V4m0 0L8 8m4-4 4 4M4 16v4h16v-4" />
+                            </svg>
+                            Download Template
+                        </a>
+                    </div>
+                </div>
             </div>
 
             <div class="overflow-x-auto">
@@ -48,20 +88,21 @@
                         <tr>
                             <th class="whitespace-nowrap px-3 py-4 font-medium text-gray-500">No.</th>
                             <th class="whitespace-nowrap px-3 py-4 font-medium text-gray-500">CID</th>
-                            <th class="whitespace-nowrap px-3 py-4 font-medium text-gray-500">Customer Name</th>
+                            <th class="whitespace-nowrap px-3 py-4 font-medium text-gray-500">
+                                {{ __('messages.customer_name') }}</th>
                             <th class="whitespace-nowrap px-3 py-4 font-medium text-gray-500">PIC</th>
-                            <th class="px-3 py-4 font-medium text-gray-500">Contact</th>
+                            <th class="px-3 py-4 font-medium text-gray-500">{{ __('messages.contact') }}</th>
                             <th class="px-3 py-4 font-medium text-gray-500">
-                                Service Type
+                                {{ __('messages.service_type') }}
                             </th>
                             <th class="px-3 py-4 font-medium text-gray-500">
-                                POP Location / User Location
+                                {{ __('messages.pop_location_/_ser_location') }}
                             </th>
                             <th class="px-3 py-4 font-medium text-gray-500">
-                                Access Method / Connection Type
+                                {{ __('messages.access_method_/_connection_type') }}
                             </th>
-                            <th class="px-3 py-4 font-medium text-gray-500">Status</th>
-                            <th class="px-3 py-4 text-center font-medium text-gray-500">Actions</th>
+                            <th class="px-3 py-4 font-medium text-gray-500">{{ __('messages.status') }}</th>
+                            <th class="px-3 py-4 text-center font-medium text-gray-500">{{ __('messages.actions') }}</th>
                         </tr>
                     </thead>
 
@@ -156,18 +197,22 @@
                                 <td class="px-5 py-4">
                                     <div class="flex items-center justify-center gap-2">
 
-                                        <a href="{{ route('customers.show', $customer->id) }}" title="View Customer"
+                                        <a href="{{ route('customers.show', $customer->id) }}"
+                                            title="{{ __('messages.customer_details') }}"
                                             class="flex h-9 w-9 items-center justify-center rounded-lg border border-purple-100 bg-purple-50 text-purple-600 hover:bg-purple-600 hover:text-white dark:border-purple-500/20 dark:bg-purple-500/10 dark:text-purple-400">
-                                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <svg class="h-4 w-4" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                                     d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z" />
                                                 <circle cx="12" cy="12" r="2.5" stroke-width="1.8" />
                                             </svg>
                                         </a>
 
-                                        <a href="{{ route('customers.edit', $customer->id) }}" title="Edit Customer"
+                                        <a href="{{ route('customers.edit', $customer->id) }}"
+                                            title="{{ __('messages.edit_customer') }}"
                                             class="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400">
-                                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <svg class="h-4 w-4" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                                     d="M16.862 4.487l2.651 2.651M8 16l3.5-.5L19.5 7.5a2.121 2.121 0 00-3-3L6.5 14.5 6 18l2-.5z" />
                                             </svg>
@@ -178,11 +223,13 @@
                                             @csrf
                                             @method('DELETE')
 
-                                            <button type="button" onclick="openDeleteModal(this)" title="Delete Customer"
+                                            <button type="button" onclick="openDeleteModal(this)"
+                                                title="{{ __('messages.delete_customer') }}"
                                                 class="flex h-9 w-9 items-center justify-center rounded-lg border border-red-100 bg-red-50 text-red-600 hover:bg-red-600 hover:text-white dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400">
                                                 <svg class="h-4 w-4" fill="none" stroke="currentColor"
                                                     viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        stroke-width="1.8"
                                                         d="M4 7h16M10 11v6m4-6v6M5 7l1 13h12l1-13M9 7V4h6v3" />
                                                 </svg>
                                             </button>
@@ -194,7 +241,7 @@
                         @empty
                             <tr>
                                 <td colspan="10" class="px-3 py-10 text-center text-gray-500">
-                                    No customers found.
+                                    {{ __('messages.no_customers_found') }}
                                 </td>
                             </tr>
                         @endforelse
@@ -223,22 +270,22 @@
                     </svg>
                 </div>
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">
-                    Delete Customer?
+                    {{ __('messages.delete_customer') }}?
                 </h3>
                 <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                    Are you sure you want to delete
+                    {{ __('messages.are_you_sure_you_want_to_delete') }}
                     <span id="deleteCustomerName" class="font-semibold text-gray-800 dark:text-white"></span>?
-                    This action cannot be undone.
+                    {{ __('messages.this_action_cannot_be_undone') }}
                 </p>
             </div>
             <div class="mt-7 flex justify-center gap-3">
                 <button type="button" onclick="closeDeleteModal()"
                     class="rounded-lg border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
-                    Cancel
+                    {{ __('messages.cancel') }}
                 </button>
                 <button type="button" onclick="confirmDelete()"
                     class="rounded-lg bg-red-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-red-600">
-                    Yes, Delete
+                    {{ __('messages.yes,_delete') }}
                 </button>
             </div>
         </div>

@@ -43,7 +43,7 @@ class TechnicianController extends Controller
 
         return redirect()
             ->route('technicians.index')
-            ->with('success', 'Technician created successfully.');
+            ->with('success', __('messages.technician_created_successfully'));
     }
 
     public function edit(Technician $technician)
@@ -65,7 +65,7 @@ class TechnicianController extends Controller
 
         return redirect()
             ->route('technicians.index')
-            ->with('success', 'Technician updated successfully.');
+            ->with('success', __('messages.technician_updated_successfully'));
     }
 
     public function destroy(Technician $technician)
@@ -74,7 +74,7 @@ class TechnicianController extends Controller
 
         return redirect()
             ->route('technicians.index')
-            ->with('success', 'Technician deleted successfully.');
+            ->with('success', __('messages.technician_deleted_successfully'));
     }
 
     public function show(Technician $technician)

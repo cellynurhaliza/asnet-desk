@@ -31,23 +31,23 @@ class CustomerPortalController extends Controller
 
         $statistics = [
             [
-                'title' => 'Total Tickets',
+                'title' => __('messages.total_tickets'),
                 'value' => Ticket::where('customer_id', $customerId)->count(),
             ],
             [
-                'title' => 'New Tickets',
+                'title' => __('messages.new_tickets'),
                 'value' => Ticket::where('customer_id', $customerId)
                     ->where('ticket_status', 'New')
                     ->count(),
             ],
             [
-                'title' => 'Active Tickets',
+                'title' => __('messages.active_tickets'),
                 'value' => Ticket::where('customer_id', $customerId)
                     ->whereIn('ticket_status', $activeStatuses)
                     ->count(),
             ],
             [
-                'title' => 'Completed Tickets',
+                'title' => __('messages.completed_tickets'),
                 'value' => Ticket::where('customer_id', $customerId)
                     ->where('ticket_status', 'Completed')
                     ->count(),
@@ -148,13 +148,13 @@ class CustomerPortalController extends Controller
                 'before_or_equal:now',
             ],
         ], [
-            'name.required' => 'Ticket name is required.',
-            'category_id.required' => 'Please select a category.',
-            'category_id.exists' => 'Selected category is invalid.',
-            'priority.required' => 'Please select ticket priority.',
-            'priority.in' => 'Selected ticket priority is invalid.',
-            'complaint.required' => 'Complaint details are required.',
-            'incident_started_at.before_or_equal' => 'Issue Started cannot be in the future.',
+            'name.required' => __('messages.ticket_name_is_required'),
+            'category_id.required' => __('messages.please_select_a_category'),
+            'category_id.exists' => __('messages.selected_category_is_invalid'),
+            'priority.required' => __('messages.please_select_ticket_priority'),
+            'priority.in' => __('messages.selected_ticket_priority_is_invalid'),
+            'complaint.required' => __('messages.complaint_details_are_required'),
+            'incident_started_at.before_or_equal' => __('messages.issue_started_cannot_be_in_the_future'),
         ]);
 
         $customer = Auth::guard('customer')->user();
@@ -166,7 +166,7 @@ class CustomerPortalController extends Controller
             $incidentStartedAt = !empty($validated['incident_started_at'])
                 ? \Illuminate\Support\Carbon::parse($validated['incident_started_at'])
                 : $reportingTime;
-                
+
             $isIssueStartedEarlier = $incidentStartedAt->format('Y-m-d H:i')
                 !== $reportingTime->format('Y-m-d H:i');
 
@@ -195,14 +195,14 @@ class CustomerPortalController extends Controller
             TicketActivity::create([
                 'ticket_id' => $ticket->id,
                 'activity_type' => 'Created',
-                'description' => 'Ticket created by customer.',
+                'description' => __('messages.ticket_created_by_customer'),
                 'performed_by' => null,
             ]);
         });
 
         return redirect()
             ->route('customer.tickets.index')
-            ->with('success', 'Your ticket has been created successfully.');
+            ->with('success', __('messages.your_ticket_has_beenccreated_successfully'));
     }
 
     public function showTicket($ticket)
@@ -263,7 +263,7 @@ class CustomerPortalController extends Controller
 
         return redirect()
             ->route('customer.profile')
-            ->with('success', 'Profile updated successfully.');
+            ->with('success', __('messages.profile_updated_successfully'));
     }
 
     public function updatePassword(Request $request)
@@ -287,7 +287,7 @@ class CustomerPortalController extends Controller
 
         return redirect()
             ->route('customer.profile')
-            ->with('success', 'Password updated successfully.');
+            ->with('success', __('messages.password_updated_successfully'));
     }
 
 
@@ -302,9 +302,8 @@ class CustomerPortalController extends Controller
                 'max:5000',
             ],
         ], [
-            'answer.required' => 'Please select an answer.',
-            'customer_resolution_note.required_if' =>
-            'Please explain what issue remains unresolved.',
+            'answer.required' => __('messages.please_select_an_answer'),
+            'customer_resolution_note.required_if' => __('messages.please_explain_what_issue_remains_unresolved'),
         ]);
 
         $customer = Auth::guard('customer')->user();
@@ -334,7 +333,7 @@ class CustomerPortalController extends Controller
                 TicketActivity::create([
                     'ticket_id' => $ticket->id,
                     'activity_type' => 'Customer Confirmed Resolution',
-                    'description' => 'Customer confirmed that the issue has been resolved.',
+                    'description' => __('messages.customer_confirmed_that_the_issue_has_been_resolved'),
                     'performed_by' => $customer->username,
                 ]);
             } else {
@@ -351,7 +350,8 @@ class CustomerPortalController extends Controller
                 TicketActivity::create([
                     'ticket_id' => $ticket->id,
                     'activity_type' => 'Customer Reported Unresolved',
-                    'description' => "Customer reported that the issue is not resolved.\n\nCustomer Note:\n{$note}",
+                    'description' => __('messages.customer_reported_that_the_issue_is_not_resolved') .
+                        "\n\n" . __('messages.customer_note') . ":\n{$note}",
                     'performed_by' => $customer->username,
                 ]);
 
@@ -374,8 +374,8 @@ class CustomerPortalController extends Controller
             ->with(
                 'success',
                 $validated['answer'] === 'yes'
-                    ? 'Thank you! Your ticket has been confirmed as completed.'
-                    : 'Your feedback has been submitted. The administrator will review your issue.'
+                    ? __('messages.thank_you!_your_ticket_has_been_confirmed_as_completed')
+                    : __('messages.your_feedback_has_been_submitted_the_administrator_will_review_your_issue')
             );
     }
 }

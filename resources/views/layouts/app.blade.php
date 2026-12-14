@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="{{ app()->getLocale() }}" class="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Dashboard') | AsnetDesk</title>
+    <title>@yield('title', __('messages.dashboard')) | AsnetDesk</title>
 
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
 
@@ -52,7 +52,7 @@
             </div>
             <div class="min-w-0 flex-1">
                 <h4 class="text-sm font-semibold text-gray-800 dark:text-white">
-                    {{ $isSuccess ? 'Success!' : 'Something went wrong!' }}
+                    {{ $isSuccess ? __('messages.success') : __('messages.something_went_wrong') }}
                 </h4>
                 <p class="mt-1 text-xs leading-5 text-gray-500 dark:text-gray-400">
                     {{ $toastMessage }}
